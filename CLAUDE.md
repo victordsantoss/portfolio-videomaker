@@ -1,7 +1,7 @@
 # Portfólio de videomaker (Cold Cinema)
 
-Portfólio cinematográfico de um videomaker, em produção na Vercel. O conteúdo atual é **mockado** e será
-substituído aos poucos pelo material real. Responda e escreva código em português (pt-BR).
+Portfólio cinematográfico de **Matheus dos Santos Lucas**, videomaker, em produção na Vercel. O conteúdo já é real
+(nome, Sobre, 9 serviços, 7 clientes com publicações do Instagram, contato); faltam alguns assets. Responda e escreva código em português (pt-BR).
 
 - Produção: https://portfolio-videomaker-ten.vercel.app (deploy automático a cada push na `main`)
 - Repositório: https://github.com/victordsantoss/portfolio-videomaker (público)
@@ -9,11 +9,11 @@ substituído aos poucos pelo material real. Responda e escreva código em portug
 
 ## Leia antes de mudar algo
 
-| Documento | O que tem |
-| --- | --- |
-| `docs/briefing.md` | O briefing completo: identidade Cold Cinema, UX, seções, i18n, tema, critérios de aceite |
-| `docs/arquitetura.md` | A arquitetura obrigatória: camadas, pastas, sufixos, nomenclatura, padrões, testes |
-| `docs/decisoes.md` | Onde e por que este projeto se afasta da arquitetura (tema, i18n, shadcn, sem formulário) |
+| Documento             | O que tem                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `docs/briefing.md`    | O briefing completo: identidade Cold Cinema, UX, seções, i18n, tema, critérios de aceite  |
+| `docs/arquitetura.md` | A arquitetura obrigatória: camadas, pastas, sufixos, nomenclatura, padrões, testes        |
+| `docs/decisoes.md`    | Onde e por que este projeto se afasta da arquitetura (tema, i18n, shadcn, sem formulário) |
 
 A arquitetura é do Victor e é a regra. Não reorganize pastas nem crie estrutura paralela. Quando algo precisar
 fugir dela, explique o motivo antes e registre em `docs/decisoes.md`.
@@ -44,16 +44,18 @@ src/app/[locale]/(site)/page.tsx       home → @/modules/inicio
 src/app/[locale]/(site)/projetos/[slug] detalhe → @/modules/projeto
 src/app/[locale]/[...resto]            qualquer caminho desconhecido → not-found localizado
 src/app/sitemap.ts, robots.ts, icon.svg
-src/content/perfil.json                nome, hero, sobre, serviços, processo, clientes, depoimentos, contatos
-src/content/projetos.json              projetos (capa, vídeo, frames, créditos), na ordem de exibição
+src/content/perfil.json                nome, hero (frames), sobre, serviços, processo, clientes, depoimentos, contatos
+src/content/projetos.json              trabalhos = clientes com publicações do Instagram, na ordem de exibição
+public/trabalhos/<slug>/               thumbnails locais das publicações (pasta liberada em PASTAS_PUBLICAS)
+public/destaques/                      vídeos MP4 do hero (pasta já liberada em PASTAS_PUBLICAS)
 src/api/resources/{perfil,projeto}     dto (schema Zod), mapper (dto → model no idioma), server/*.service.ts
 src/common/i18n/                       idiomas, dicionários de UI (pt/en), utils de idioma
 src/common/components/                 layout (SiteLayout, CabecalhoSite, MenuMobile, RodapeSite), Secao, Quadro, estados
 src/infrastructure/                    env (URL_SITE), cookies, tema (script anti-flash), logger
 src/modules/inicio                     página inicial e suas seções
-src/modules/projeto                    detalhe do projeto, CartaoProjeto, ProjetoPaginas
+src/modules/projeto                    detalhe do trabalho, LinhaTrabalho, CartaoProjeto, ProjetoPaginas
 src/modules/preferencias               AlternadorTema, SeletorIdioma, SincronizadorTema
-e2e/portfolio.spec.ts                  navegação, 404, player, idioma, tema, menu mobile
+e2e/portfolio.spec.ts                  navegação, contato, 404, publicações, idioma, tema, menu mobile
 ```
 
 Camadas: `app → modules → api → infrastructure → common`. O Biome bloqueia imports no sentido errado. Fora de um
@@ -69,8 +71,11 @@ módulo, importe só pelo `index.ts` dele.
   ou, sem ele, o tema do sistema (sem preferência → escuro). Assim as páginas seguem estáticas e não há flash.
   `SincronizadorTema` reaplica o tema quando a troca de idioma recria o layout raiz.
 - **Conteúdo:** os services validam o JSON com Zod. Erro de conteúdo quebra o build com o campo exato.
-- **Mídia:** imagens externas precisam estar em `ORIGENS_IMAGEM` e vídeos em `ORIGENS_VIDEO` no `next.config.ts`
-  (CSP + `images.remotePatterns`). O player só carrega o iframe no clique (YouTube sem cookies ou Vimeo `dnt`).
+- **Mídia:** as thumbnails são arquivos locais em `public/trabalhos`. Imagens externas precisam estar em
+  `ORIGENS_IMAGEM` e vídeos em `ORIGENS_VIDEO` no `next.config.ts` (CSP + `images.remotePatterns`). As publicações
+  são links externos para o Instagram (sem embed). O player de vídeo, se um trabalho tiver `video`, só carrega o
+  iframe no clique (YouTube sem cookies ou Vimeo `dnt`).
+- **Dev local:** a porta 3000 pode estar ocupada (Docker); use `pnpm dev --port 3001`.
 - **Tudo estático:** home e projetos são gerados no build nos dois idiomas.
 
 ## Direção visual (não negocie sem o Victor)
@@ -80,19 +85,25 @@ módulo, importe só pelo `index.ts` dele.
   Todas as combinações passam AA nos dois temas; mantenha isso ao mexer em cor.
 - Tipografia: Archivo variável local. Títulos expandidos (`titulo-cinema`, `titulo-secao`), corpo em largura normal.
 - A mídia é a protagonista. Sem cards para tudo, sem ícones decorativos, sem gradientes, sem rótulos em caixa alta.
-  O hero (quadro 2.39:1 + título linha a linha) é o único momento animado. Respeite `prefers-reduced-motion`.
-- Composição dos trabalhos: padrão de 6 posições em `trabalhos-selecionados.component.tsx`, que se repete.
+  O hero (imagem que abre + título linha a linha) é o único momento animado. Respeite `prefers-reduced-motion`.
+- Trabalhos na home: os com `ehDestaque: true` aparecem de cara; o resto fica atrás de "Ver mais trabalhos".
+- Composição dos trabalhos: uma linha por cliente com até 4 frames verticais (`linha-trabalho.component.tsx`), cada
+  frame um link com animação própria.
+- Hero: imagem grande de um trabalho + frase direta, "Pedir orçamento" e clientes (`modules/inicio/pages/inicio/components/hero/`).
+  O vídeo, quando houver, entra no mesmo quadro (mudo, loop, com pausa). Ver `docs/decisoes.md`.
 
 ## Estado atual e próximos passos
 
-Pronto e publicado: home completa, detalhe de projeto, tema claro/escuro, pt/en, SEO, 404, testes.
+Pronto: home, detalhe de cada cliente, tema claro/escuro, pt/en, SEO, 404, testes, com o conteúdo do Matheus.
+Detalhes e motivos em `docs/decisoes.md` (seção "Trabalhos = clientes com publicações do Instagram").
 
-Conteúdo provisório que o Victor vai substituir:
-- Nome "Theo Arantes", bio, contatos (`contato@exemplo.com.br`, WhatsApp `5561900000000`, `@seuperfil`).
-- Fotos do Unsplash e vídeos dos filmes abertos da Blender (CC BY) nos 6 projetos.
-- Seção de clientes/depoimentos fica oculta até haver conteúdo real. Nunca invente clientes, depoimentos ou métricas.
+**Provisório:** `resumo` (lorem ipsum) e `data` de cada trabalho em `projetos.json` são fictícios.
+Ainda faltam do Matheus: resumos e datas reais, e-mail profissional, MP4 do destaque do hero, foto do Sobre (hoje uma silhueta provisória), logo,
+ano/resumo/créditos dos trabalhos. Seção de clientes/depoimentos fica oculta até haver conteúdo real. "Como funciona" está
+visível com o texto do modelo original: confirmar as etapas com o Matheus. Nunca invente clientes, depoimentos, métricas ou detalhes dos trabalhos.
 
 Pendências possíveis (confirme antes):
+
 - Domínio próprio na Vercel e `URL_SITE` apontando para ele.
 - Vídeo de fundo opcional no hero (o modelo ainda não tem esse campo).
 - Mover as mídias para um storage próprio quando o material real chegar.

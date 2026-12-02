@@ -6,6 +6,7 @@ export const Ancoras = {
   TOPO: 'topo',
   TRABALHOS: 'trabalhos',
   SOBRE: 'sobre',
+  SERVICOS: 'servicos',
   CONTATO: 'contato',
 } as const
 

@@ -16,13 +16,16 @@ interface IProps {
   textoNovaAba: string
 }
 
-/** Fechamento da página: um convite direto e os canais escritos por extenso, fáceis de copiar. */
+/**
+ * Fechamento da página: um convite direto e os canais escritos por extenso, fáceis de copiar.
+ * Uma coluna por canal nas telas largas, quantos forem os canais cadastrados.
+ */
 export function SecaoContato({ titulo, descricao, canais, textoNovaAba }: Readonly<IProps>) {
   return (
     <section
       id={Ancoras.CONTATO}
       aria-labelledby="contato-titulo"
-      className="bg-card text-card-foreground"
+      className="mt-12 bg-card text-card-foreground md:mt-18"
     >
       <div className="moldura py-28 md:py-40">
         <h2
@@ -33,7 +36,7 @@ export function SecaoContato({ titulo, descricao, canais, textoNovaAba }: Readon
         </h2>
         <p className="mt-8 text-[1.125rem] text-muted-foreground">{descricao}</p>
 
-        <ul className="mt-16 grid border-border border-t md:mt-24 md:grid-cols-3">
+        <ul className="mt-16 grid border-border border-t md:mt-24 md:auto-cols-fr md:grid-flow-col">
           {canais.map((canal) => (
             <li
               key={canal.rotulo}

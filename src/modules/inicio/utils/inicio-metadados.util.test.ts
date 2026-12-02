@@ -4,16 +4,16 @@ import { gerarMetadadosInicio } from './inicio-metadados.util'
 
 const DADOS = {
   idioma: 'pt' as const,
-  nome: 'Theo Arantes',
-  especialidade: 'Filmmaker e diretor de fotografia',
+  nome: 'Matheus dos Santos Lucas',
+  especialidade: 'Videomaker',
   descricao: 'Portfólio.',
-  imagem: { url: 'https://images.unsplash.com/photo-1', alt: 'Montanha' },
+  imagem: { url: '/trabalhos/a/frame.jpg', alt: 'Frame' },
 }
 
 describe('gerarMetadadosInicio', () => {
   it('usa nome e especialidade como título absoluto', () => {
     expect(gerarMetadadosInicio(DADOS).title).toEqual({
-      absolute: 'Theo Arantes, filmmaker e diretor de fotografia',
+      absolute: 'Matheus dos Santos Lucas, videomaker',
     })
   })
 
@@ -29,5 +29,14 @@ describe('gerarMetadadosInicio', () => {
       locale: 'en_US',
       alternateLocale: ['pt_BR'],
     })
+  })
+
+  it('usa a imagem informada no Open Graph e omite quando não há', () => {
+    expect(JSON.stringify(gerarMetadadosInicio(DADOS).openGraph)).toContain(
+      '/trabalhos/a/frame.jpg',
+    )
+    expect(gerarMetadadosInicio({ ...DADOS, imagem: undefined }).openGraph).not.toHaveProperty(
+      'images.0',
+    )
   })
 })

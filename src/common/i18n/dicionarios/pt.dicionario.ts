@@ -1,10 +1,10 @@
-import { CategoriaProjetoEnum } from '../../enums/projeto.enum'
+import { FormatoPublicacaoEnum } from '../../enums/projeto.enum'
 import type { IDicionario } from '../dicionario.type'
 
 export const DICIONARIO_PT: IDicionario = {
   metadados: {
     descricao:
-      'Filmes, videoclipes e filmes publicitários com direção de fotografia autoral. Portfólio e contato para novos projetos.',
+      'Videomaker: vídeos institucionais, comerciais e para redes sociais, cobertura de eventos, palestras, depoimentos e imagens aéreas. Portfólio e contato para orçamentos.',
   },
   navegacao: {
     rotulo: 'Navegação principal',
@@ -12,6 +12,7 @@ export const DICIONARIO_PT: IDicionario = {
     inicio: 'Página inicial',
     trabalhos: 'Trabalhos',
     sobre: 'Sobre',
+    servicos: 'Serviços',
     contato: 'Contato',
     abrirMenu: 'Abrir menu',
     fecharMenu: 'Fechar menu',
@@ -24,47 +25,60 @@ export const DICIONARIO_PT: IDicionario = {
   },
   inicio: {
     verTrabalhos: 'Ver trabalhos',
-    trabalhos: 'Trabalhos selecionados',
-    verProjeto: 'Ver projeto',
+    faleComigo: 'Fale comigo',
+    trabalhos: 'Trabalhos',
+    trabalhosDescricao: 'Publicações produzidas para clientes e marcas, organizadas por projeto.',
+    verMaisTrabalhos: (quantidade) => `Ver mais trabalhos (${quantidade})`,
+    verMenosTrabalhos: 'Ver menos',
+    verProjeto: 'Ver trabalho',
     sobre: 'Sobre',
-    servicos: 'O que eu faço',
+    servicos: 'Serviços',
     processo: 'Como funciona',
     processoDescricao:
       'Do primeiro contato à entrega, cada etapa tem prazo e responsável definidos.',
     clientes: 'Com quem já trabalhei',
-    contatoTitulo: 'Vamos criar algo com significado.',
-    contatoDescricao: 'Tem um projeto em mente? Vamos conversar.',
+    contatoTitulo: 'Vamos conversar sobre o seu projeto.',
+    contatoDescricao:
+      'Peça um orçamento ou tire dúvidas pelo WhatsApp, por telefone ou pelo Instagram.',
+  },
+  hero: {
+    pedirOrcamento: 'Pedir orçamento',
+    trabalhoPara: 'Trabalho para',
+    clientes: 'Clientes',
+    verTrabalho: 'Ver trabalho',
+    pausar: 'Pausar vídeo',
+    reproduzir: 'Reproduzir vídeo',
   },
   contato: {
     email: 'E-mail',
     whatsapp: 'WhatsApp',
+    telefone: 'Telefone',
     instagram: 'Instagram',
     abreEmNovaAba: '(abre em nova aba)',
+    mensagemWhatsapp: 'Olá, Matheus! Gostaria de conversar sobre um projeto de vídeo.',
   },
   projeto: {
     todosOsTrabalhos: 'Todos os trabalhos',
-    categoria: 'Categoria',
-    ano: 'Ano',
-    cliente: 'Cliente',
-    local: 'Local',
+    data: 'Data',
+    publicacoes: 'Publicações',
+    formatos: 'Formatos',
+    abrirNoInstagram: 'Abrir no Instagram',
+    contarPublicacoes: (quantidade) =>
+      quantidade === 1 ? '1 publicação' : `${quantidade} publicações`,
+    contarFormato: (formato, quantidade) =>
+      `${quantidade} ${formato === FormatoPublicacaoEnum.REEL ? 'reel' : 'post'}${quantidade === 1 ? '' : 's'}`,
+    semImagem: 'Imagem em breve',
     assistir: 'Assistir',
-    assistirTitulo: 'Assistir ao filme',
-    contexto: 'Contexto',
-    objetivo: 'Objetivo',
-    papel: 'Meu papel',
+    assistirTitulo: 'Assistir ao vídeo',
     registros: 'Frames',
     creditos: 'Créditos',
-    outrosProjetos: 'Outros projetos',
-    anterior: 'Projeto anterior',
-    proximo: 'Próximo projeto',
+    outrosProjetos: 'Outros trabalhos',
+    anterior: 'Trabalho anterior',
+    proximo: 'Próximo trabalho',
   },
-  categorias: {
-    [CategoriaProjetoEnum.CURTA]: 'Curta-metragem',
-    [CategoriaProjetoEnum.VIDEOCLIPE]: 'Videoclipe',
-    [CategoriaProjetoEnum.AEREO]: 'Drone e aéreo',
-    [CategoriaProjetoEnum.EVENTO]: 'Evento',
-    [CategoriaProjetoEnum.COMERCIAL]: 'Filme publicitário',
-    [CategoriaProjetoEnum.LIFESTYLE]: 'Lifestyle',
+  formatosPublicacao: {
+    [FormatoPublicacaoEnum.REEL]: 'Reel',
+    [FormatoPublicacaoEnum.POST]: 'Post',
   },
   estados: {
     carregando: 'Carregando',

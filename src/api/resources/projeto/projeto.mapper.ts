@@ -1,9 +1,10 @@
 import { PlataformaVideoEnum } from '@/common/enums/projeto.enum'
 import type { TIdioma } from '@/common/i18n/idioma.constant'
 import type { IImagemModel, IVideoModel } from '@/common/models/midia.model'
-import type { IProjetoModel } from '@/common/models/projeto.model'
+import type { IProjetoModel, IPublicacaoModel } from '@/common/models/projeto.model'
+import { detectarFormatoPublicacao } from '@/common/utils/publicacao.util'
 
-import { localizar, type TImagemConteudo } from '../../_core/conteudo.util'
+import { localizar, localizarTexto, type TImagemConteudo } from '../../_core/conteudo.util'
 import type { TProjetoConteudoDto } from './projeto.dto'
 
 /** Endereço do player de cada plataforma, sem cookies de rastreamento quando a plataforma permite. */
@@ -16,25 +17,42 @@ const URL_INCORPORACAO: Record<PlataformaVideoEnum, (id: string) => string> = {
 
 export const ProjetoMapper = {
   paraModel(dto: TProjetoConteudoDto, idioma: TIdioma): IProjetoModel {
+    const publicacoes = dto.publicacoes.map((publicacao) =>
+      ProjetoMapper.paraPublicacao(publicacao, idioma),
+    )
+    const capa = dto.capa
+      ? ProjetoMapper.paraImagem(dto.capa, idioma)
+      : publicacoes.find((publicacao) => publicacao.thumbnail)?.thumbnail
+
     return {
       slug: dto.slug,
-      titulo: localizar(dto.titulo, idioma),
-      categoria: dto.categoria,
-      ano: dto.ano,
-      cliente: dto.cliente,
-      local: localizar(dto.local, idioma),
-      resumo: localizar(dto.resumo, idioma),
-      contexto: localizar(dto.contexto, idioma),
-      objetivo: localizar(dto.objetivo, idioma),
-      papel: localizar(dto.papel, idioma),
-      capa: ProjetoMapper.paraImagem(dto.capa, idioma),
+      titulo: localizarTexto(dto.titulo, idioma),
+      descricao: dto.descricao ? localizar(dto.descricao, idioma) : undefined,
+      data: dto.data,
+      resumo: dto.resumo ? localizar(dto.resumo, idioma) : undefined,
+      capa,
       video: dto.video ? ProjetoMapper.paraVideo(dto.video) : undefined,
+      publicacoes,
       registros: dto.registros.map((registro) => ProjetoMapper.paraImagem(registro, idioma)),
       creditos: dto.creditos.map((credito) => ({
         funcao: localizar(credito.funcao, idioma),
         nome: credito.nome,
       })),
       ehDestaque: dto.ehDestaque,
+    }
+  },
+
+  paraPublicacao(
+    publicacao: TProjetoConteudoDto['publicacoes'][number],
+    idioma: TIdioma,
+  ): IPublicacaoModel {
+    return {
+      url: publicacao.url,
+      formato: detectarFormatoPublicacao(publicacao.url),
+      thumbnail: publicacao.thumbnail
+        ? ProjetoMapper.paraImagem(publicacao.thumbnail, idioma)
+        : undefined,
+      video: publicacao.video,
     }
   },
 

@@ -1,10 +1,10 @@
-import { CategoriaProjetoEnum } from '../../enums/projeto.enum'
+import { FormatoPublicacaoEnum } from '../../enums/projeto.enum'
 import type { IDicionario } from '../dicionario.type'
 
 export const DICIONARIO_EN: IDicionario = {
   metadados: {
     descricao:
-      'Films, music videos and commercials with an authorial approach to cinematography. Portfolio and contact for new projects.',
+      'Videomaker: corporate, commercial and social media videos, coverage of events and talks, testimonials and aerial footage. Portfolio and contact for quotes.',
   },
   navegacao: {
     rotulo: 'Main navigation',
@@ -12,6 +12,7 @@ export const DICIONARIO_EN: IDicionario = {
     inicio: 'Home',
     trabalhos: 'Work',
     sobre: 'About',
+    servicos: 'Services',
     contato: 'Contact',
     abrirMenu: 'Open menu',
     fecharMenu: 'Close menu',
@@ -24,47 +25,58 @@ export const DICIONARIO_EN: IDicionario = {
   },
   inicio: {
     verTrabalhos: 'See the work',
-    trabalhos: 'Selected work',
-    verProjeto: 'View project',
+    faleComigo: 'Get in touch',
+    trabalhos: 'Work',
+    trabalhosDescricao: 'Posts produced for clients and brands, grouped by project.',
+    verMaisTrabalhos: (quantidade) => `See more work (${quantidade})`,
+    verMenosTrabalhos: 'See less',
+    verProjeto: 'View work',
     sobre: 'About',
-    servicos: 'What I do',
+    servicos: 'Services',
     processo: 'How it works',
     processoDescricao:
       'From the first message to delivery, every stage has a clear deadline and owner.',
     clientes: 'Clients',
-    contatoTitulo: "Let's create something meaningful.",
-    contatoDescricao: "Have a project in mind? Let's talk.",
+    contatoTitulo: "Let's talk about your project.",
+    contatoDescricao: 'Ask for a quote or any questions on WhatsApp, by phone or on Instagram.',
+  },
+  hero: {
+    pedirOrcamento: 'Get a quote',
+    trabalhoPara: 'Work for',
+    clientes: 'Clients',
+    verTrabalho: 'View work',
+    pausar: 'Pause video',
+    reproduzir: 'Play video',
   },
   contato: {
     email: 'Email',
     whatsapp: 'WhatsApp',
+    telefone: 'Phone',
     instagram: 'Instagram',
     abreEmNovaAba: '(opens in a new tab)',
+    mensagemWhatsapp: "Hi, Matheus! I'd like to talk about a video project.",
   },
   projeto: {
     todosOsTrabalhos: 'All work',
-    categoria: 'Category',
-    ano: 'Year',
-    cliente: 'Client',
-    local: 'Location',
+    data: 'Date',
+    publicacoes: 'Posts',
+    formatos: 'Formats',
+    abrirNoInstagram: 'Open on Instagram',
+    contarPublicacoes: (quantidade) => (quantidade === 1 ? '1 post' : `${quantidade} posts`),
+    contarFormato: (formato, quantidade) =>
+      `${quantidade} ${formato === FormatoPublicacaoEnum.REEL ? 'reel' : 'post'}${quantidade === 1 ? '' : 's'}`,
+    semImagem: 'Image coming soon',
     assistir: 'Play',
-    assistirTitulo: 'Watch the film',
-    contexto: 'Context',
-    objetivo: 'Goal',
-    papel: 'My role',
+    assistirTitulo: 'Watch the video',
     registros: 'Frames',
     creditos: 'Credits',
     outrosProjetos: 'More work',
-    anterior: 'Previous project',
-    proximo: 'Next project',
+    anterior: 'Previous work',
+    proximo: 'Next work',
   },
-  categorias: {
-    [CategoriaProjetoEnum.CURTA]: 'Short film',
-    [CategoriaProjetoEnum.VIDEOCLIPE]: 'Music video',
-    [CategoriaProjetoEnum.AEREO]: 'Drone & aerial',
-    [CategoriaProjetoEnum.EVENTO]: 'Event',
-    [CategoriaProjetoEnum.COMERCIAL]: 'Commercial',
-    [CategoriaProjetoEnum.LIFESTYLE]: 'Lifestyle',
+  formatosPublicacao: {
+    [FormatoPublicacaoEnum.REEL]: 'Reel',
+    [FormatoPublicacaoEnum.POST]: 'Post',
   },
   estados: {
     carregando: 'Loading',

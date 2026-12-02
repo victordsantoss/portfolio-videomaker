@@ -12,7 +12,7 @@ import { obterDicionario } from '@/common/i18n/dicionario.util'
 import { IDIOMAS } from '@/common/i18n/idioma.constant'
 import { ehIdiomaValido } from '@/common/i18n/idioma.util'
 import { IdiomaMapper } from '@/common/mappers/idioma.mapper'
-import { criarLinkEmail, criarLinkInstagram } from '@/common/utils/contato.util'
+import { criarLinkEmail, criarLinkInstagram, criarLinkWhatsapp } from '@/common/utils/contato.util'
 import { Ancoras, Rotas } from '@/common/utils/rotas.util'
 import { envServidor } from '@/infrastructure/env/server.env'
 import { CLASSE_TEMA_ESCURO, SCRIPT_ESQUEMA_COR } from '@/infrastructure/tema/esquema-cor'
@@ -63,8 +63,9 @@ export default async function LayoutIdioma({ children, params }: LayoutProps<'/[
   const textos = obterDicionario(locale)
   const perfil = await perfilService.buscar(locale)
   const itensNavegacao = [
-    { href: Rotas.secao(locale, Ancoras.TRABALHOS), rotulo: textos.navegacao.trabalhos },
     { href: Rotas.secao(locale, Ancoras.SOBRE), rotulo: textos.navegacao.sobre },
+    { href: Rotas.secao(locale, Ancoras.TRABALHOS), rotulo: textos.navegacao.trabalhos },
+    { href: Rotas.secao(locale, Ancoras.SERVICOS), rotulo: textos.navegacao.servicos },
     { href: Rotas.secao(locale, Ancoras.CONTATO), rotulo: textos.navegacao.contato },
   ]
 
@@ -109,7 +110,18 @@ export default async function LayoutIdioma({ children, params }: LayoutProps<'/[
               ano={new Date().getFullYear()}
               textoDireitos={textos.rodape.direitos}
               links={[
-                { href: criarLinkEmail(perfil.contatos.email), rotulo: textos.contato.email },
+                ...(perfil.contatos.whatsapp
+                  ? [
+                      {
+                        href: criarLinkWhatsapp(
+                          perfil.contatos.whatsapp,
+                          textos.contato.mensagemWhatsapp,
+                        ),
+                        rotulo: textos.contato.whatsapp,
+                        ehExterno: true,
+                      },
+                    ]
+                  : []),
                 ...(perfil.contatos.instagram
                   ? [
                       {
@@ -118,6 +130,9 @@ export default async function LayoutIdioma({ children, params }: LayoutProps<'/[
                         ehExterno: true,
                       },
                     ]
+                  : []),
+                ...(perfil.contatos.email
+                  ? [{ href: criarLinkEmail(perfil.contatos.email), rotulo: textos.contato.email }]
                   : []),
               ]}
               voltarAoTopo={{ href: `#${Ancoras.TOPO}`, rotulo: textos.rodape.voltarAoTopo }}

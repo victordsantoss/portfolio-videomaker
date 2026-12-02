@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   criarLinkEmail,
   criarLinkInstagram,
+  criarLinkTelefone,
   criarLinkWhatsapp,
   formatarTelefone,
 } from './contato.util'
@@ -35,9 +36,20 @@ describe('criarLinkInstagram', () => {
   })
 })
 
+describe('criarLinkTelefone', () => {
+  it('monta o tel: com DDI e só dígitos', () => {
+    expect(criarLinkTelefone('55 (61) 99377-4395')).toBe('tel:+5561993774395')
+  })
+})
+
 describe('formatarTelefone', () => {
-  it('formata celular brasileiro com DDI', () => {
-    expect(formatarTelefone('5561912345678')).toBe('+55 61 91234-5678')
+  it('formata celular brasileiro com DDI no padrão nacional', () => {
+    expect(formatarTelefone('5561993774395')).toBe('(61) 99377-4395')
+  })
+
+  it('formata número sem DDI e telefone fixo', () => {
+    expect(formatarTelefone('61993774395')).toBe('(61) 99377-4395')
+    expect(formatarTelefone('6133334444')).toBe('(61) 3333-4444')
   })
 
   it('devolve o valor original quando não reconhece o formato', () => {

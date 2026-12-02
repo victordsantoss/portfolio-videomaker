@@ -1,11 +1,40 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
-import { localizar, textoLocalizadoSchema, validarConteudo } from './conteudo.util'
+import {
+  imagemConteudoSchema,
+  localizar,
+  localizarTexto,
+  textoLocalizadoSchema,
+  validarConteudo,
+} from './conteudo.util'
 
 describe('localizar', () => {
   it('devolve o texto do idioma pedido', () => {
     expect(localizar({ pt: 'Olá', en: 'Hello' }, 'en')).toBe('Hello')
+  })
+})
+
+describe('localizarTexto', () => {
+  it('aceita texto fixo ou localizado', () => {
+    expect(localizarTexto('Academia WorldGym', 'en')).toBe('Academia WorldGym')
+    expect(localizarTexto({ pt: 'Olá', en: 'Hello' }, 'pt')).toBe('Olá')
+  })
+})
+
+describe('imagemConteudoSchema', () => {
+  const alt = { pt: 'Imagem', en: 'Image' }
+
+  it('aceita URL absoluta ou caminho de public/', () => {
+    expect(imagemConteudoSchema.safeParse({ url: 'https://exemplo.com/a.jpg', alt }).success).toBe(
+      true,
+    )
+    expect(imagemConteudoSchema.safeParse({ url: '/trabalhos/a.jpg', alt }).success).toBe(true)
+  })
+
+  it('recusa caminhos relativos ou sem barra inicial', () => {
+    expect(imagemConteudoSchema.safeParse({ url: 'trabalhos/a.jpg', alt }).success).toBe(false)
+    expect(imagemConteudoSchema.safeParse({ url: '//exemplo.com/a.jpg', alt }).success).toBe(false)
   })
 })
 

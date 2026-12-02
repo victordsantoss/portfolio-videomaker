@@ -12,7 +12,7 @@ export function SecaoProcesso({ etapas, titulo, descricao }: Readonly<IProps>) {
   if (etapas.length === 0) return null
 
   return (
-    <Secao id="processo" titulo={titulo} complemento={<p>{descricao}</p>} className="pt-0 md:pt-0">
+    <Secao id="processo" titulo={titulo} complemento={<p>{descricao}</p>}>
       <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
         {etapas.map((etapa, indice) => (
           <li key={etapa.titulo} className="border-border border-t pt-5">

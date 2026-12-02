@@ -1,11 +1,7 @@
-/** Categorias de projeto aceitas no conteúdo. O rótulo de cada uma fica no dicionário. */
-export enum CategoriaProjetoEnum {
-  CURTA = 'CURTA',
-  VIDEOCLIPE = 'VIDEOCLIPE',
-  AEREO = 'AEREO',
-  EVENTO = 'EVENTO',
-  COMERCIAL = 'COMERCIAL',
-  LIFESTYLE = 'LIFESTYLE',
+/** Formato de uma publicação, identificado pelo endereço do post (/reel/ ou /p/). */
+export enum FormatoPublicacaoEnum {
+  REEL = 'REEL',
+  POST = 'POST',
 }
 
 /** Plataformas de vídeo que o reprodutor sabe incorporar. */

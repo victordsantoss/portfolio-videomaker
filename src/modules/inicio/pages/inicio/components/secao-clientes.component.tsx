@@ -14,7 +14,7 @@ export function SecaoClientes({ titulo, clientes, depoimentos }: Readonly<IProps
   if (clientes.length === 0 && depoimentos.length === 0) return null
 
   return (
-    <Secao id="clientes" titulo={titulo} className="pt-0 md:pt-0">
+    <Secao id="clientes" titulo={titulo}>
       {clientes.length > 0 ? (
         <ul className="flex flex-wrap items-center gap-x-12 gap-y-8 text-muted-foreground">
           {clientes.map((cliente) => (

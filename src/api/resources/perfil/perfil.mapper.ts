@@ -21,11 +21,11 @@ export const PerfilMapper = {
       hero: {
         linhasTitulo: localizar(dto.hero.linhasTitulo, idioma),
         subtitulo: localizar(dto.hero.subtitulo, idioma),
-        local: localizar(dto.hero.local, idioma),
-        imagem: imagem(dto.hero.imagem),
+        local: dto.hero.local ? localizar(dto.hero.local, idioma) : undefined,
+        destaques: dto.hero.destaques,
       },
       sobre: {
-        foto: imagem(dto.sobre.foto),
+        foto: dto.sobre.foto ? imagem(dto.sobre.foto) : undefined,
         paragrafos: dto.sobre.paragrafos.map((paragrafo) => localizar(paragrafo, idioma)),
         fatos: dto.sobre.fatos.map((fato) => ({
           rotulo: localizar(fato.rotulo, idioma),

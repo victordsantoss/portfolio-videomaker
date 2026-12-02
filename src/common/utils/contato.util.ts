@@ -15,14 +15,19 @@ export function criarLinkInstagram(usuario: string): string {
   return `https://www.instagram.com/${usuario.replace(/^@/, '')}/`
 }
 
+/** Link de ligação telefônica, sempre em formato internacional (+DDI). */
+export function criarLinkTelefone(numero: string): string {
+  return `tel:+${numero.replace(/\D/g, '')}`
+}
+
 /**
- * Formata um número brasileiro com DDI para exibição.
- * @example formatarTelefone('5561912345678') // '+55 61 91234-5678'
+ * Formata um número brasileiro (com ou sem DDI 55) para exibição, no padrão nacional.
+ * @example formatarTelefone('5561993774395') // '(61) 99377-4395'
  */
 export function formatarTelefone(numero: string): string {
   const digitos = numero.replace(/\D/g, '')
-  const partes = /^(\d{2})(\d{2})(\d{4,5})(\d{4})$/.exec(digitos)
+  const partes = /^(?:55)?(\d{2})(\d{4,5})(\d{4})$/.exec(digitos)
   if (!partes) return numero
-  const [, ddi, ddd, inicio, fim] = partes
-  return `+${ddi} ${ddd} ${inicio}-${fim}`
+  const [, ddd, inicio, fim] = partes
+  return `(${ddd}) ${inicio}-${fim}`
 }

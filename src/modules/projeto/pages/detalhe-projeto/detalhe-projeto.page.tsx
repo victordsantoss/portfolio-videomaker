@@ -4,18 +4,20 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { projetoService } from '@/api/resources/projeto/server/projeto.service'
-import { Quadro } from '@/common/components/quadro/quadro.component'
 import { obterDicionario } from '@/common/i18n/dicionario.util'
 import type { TIdioma } from '@/common/i18n/idioma.constant'
+import { formatarMesAno } from '@/common/utils/data.util'
 import { Ancoras, Rotas } from '@/common/utils/rotas.util'
 
 import { ProjetoPaginas } from '../../domain/navegacao.constant'
+import { resumirFormatos } from '../../utils/formatos-projeto.util'
 import { gerarMetadadosProjeto } from '../../utils/projeto-metadados.util'
 import { encontrarVizinhos, selecionarOutrosProjetos } from '../../utils/vizinhos-projeto.util'
 import { CreditosProjeto } from './components/creditos-projeto.component'
 import { FichaProjeto } from './components/ficha-projeto.component'
 import { NavegacaoVizinhos } from './components/navegacao-vizinhos.component'
 import { OutrosProjetos } from './components/outros-projetos.component'
+import { PublicacoesProjeto } from './components/publicacoes-projeto.component'
 import { RegistrosProjeto } from './components/registros-projeto.component'
 import { ReprodutorVideo } from './components/reprodutor-video.component'
 
@@ -35,10 +37,17 @@ export async function DetalheProjetoPage({ idioma, slug }: Readonly<IProps>) {
   const vizinhos = encontrarVizinhos(projetos, projeto.slug)
   const outros = selecionarOutrosProjetos(projetos, projeto, 3)
   const ficha = [
-    { rotulo: textos.projeto.categoria, valor: textos.categorias[projeto.categoria] },
-    { rotulo: textos.projeto.ano, valor: String(projeto.ano) },
-    ...(projeto.cliente ? [{ rotulo: textos.projeto.cliente, valor: projeto.cliente }] : []),
-    { rotulo: textos.projeto.local, valor: projeto.local },
+    {
+      rotulo: textos.projeto.publicacoes,
+      valor: String(projeto.publicacoes.length),
+    },
+    {
+      rotulo: textos.projeto.formatos,
+      valor: resumirFormatos(projeto.publicacoes, textos.projeto.contarFormato, ', '),
+    },
+    ...(projeto.data
+      ? [{ rotulo: textos.projeto.data, valor: formatarMesAno(projeto.data, idioma) }]
+      : []),
   ]
 
   return (
@@ -51,14 +60,26 @@ export async function DetalheProjetoPage({ idioma, slug }: Readonly<IProps>) {
           <ArrowLeftIcon aria-hidden="true" strokeWidth={1.5} className="size-4" />
           {textos.projeto.todosOsTrabalhos}
         </Link>
-        <h1 className="titulo-cinema mt-10 mb-12 text-[clamp(3rem,11vw,9rem)] md:mt-14 md:mb-16">
+        <h1 className="titulo-cinema mt-10 text-[clamp(2.75rem,9vw,8rem)] md:mt-14">
           {projeto.titulo}
         </h1>
-        <FichaProjeto itens={ficha} />
+        {projeto.descricao ? (
+          <p className="mt-5 text-[1.125rem] text-muted-foreground md:mt-6 md:text-xl">
+            {projeto.descricao}
+          </p>
+        ) : null}
+        <div className="mt-12 md:mt-16">
+          <FichaProjeto itens={ficha} />
+        </div>
+        {projeto.resumo ? (
+          <p className="titulo-secao mt-12 max-w-3xl text-[1.5rem] text-texto-apoio md:mt-16 md:text-[2rem]">
+            {projeto.resumo}
+          </p>
+        ) : null}
       </header>
 
-      <div className="moldura">
-        {projeto.video ? (
+      {projeto.video && projeto.capa ? (
+        <div className="moldura pb-20 md:pb-28">
           <ReprodutorVideo
             video={projeto.video}
             capa={projeto.capa}
@@ -68,28 +89,19 @@ export async function DetalheProjetoPage({ idioma, slug }: Readonly<IProps>) {
               assistirTitulo: textos.projeto.assistirTitulo,
             }}
           />
-        ) : (
-          <Quadro imagem={projeto.capa} sizes="100vw" ehPrioritario className="aspect-video" />
-        )}
-      </div>
+        </div>
+      ) : null}
 
-      <div className="moldura grid gap-16 pt-20 md:grid-cols-12 md:pt-28">
-        <p className="titulo-secao text-[1.5rem] text-texto-apoio md:col-span-8 md:text-[2rem]">
-          {projeto.resumo}
-        </p>
-        <dl className="grid gap-10 md:col-span-12 md:grid-cols-3 md:gap-12">
-          {[
-            { rotulo: textos.projeto.contexto, texto: projeto.contexto },
-            { rotulo: textos.projeto.objetivo, texto: projeto.objetivo },
-            { rotulo: textos.projeto.papel, texto: projeto.papel },
-          ].map((bloco) => (
-            <div key={bloco.rotulo} className="border-border border-t pt-5">
-              <dt className="text-muted-foreground text-sm">{bloco.rotulo}</dt>
-              <dd className="mt-3 max-w-sm text-texto-apoio">{bloco.texto}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <PublicacoesProjeto
+        publicacoes={projeto.publicacoes}
+        textos={{
+          titulo: textos.projeto.publicacoes,
+          abrirNoInstagram: textos.projeto.abrirNoInstagram,
+          abreEmNovaAba: textos.contato.abreEmNovaAba,
+          semImagem: textos.projeto.semImagem,
+          formatos: textos.formatosPublicacao,
+        }}
+      />
 
       <RegistrosProjeto registros={projeto.registros} titulo={textos.projeto.registros} />
       <CreditosProjeto creditos={projeto.creditos} titulo={textos.projeto.creditos} />
@@ -120,7 +132,7 @@ export async function DetalheProjetoPage({ idioma, slug }: Readonly<IProps>) {
 /** Metadados da rota de detalhe. Slug desconhecido não gera metadados: a página chama notFound(). */
 export async function gerarMetadadosDetalheProjeto({ idioma, slug }: IProps): Promise<Metadata> {
   const projeto = await projetoService.buscarPorSlug(idioma, slug)
-  return projeto ? gerarMetadadosProjeto(projeto, idioma) : {}
+  return projeto ? gerarMetadadosProjeto(projeto, idioma, obterDicionario(idioma)) : {}
 }
 
 /** Slugs gerados no build, para cada idioma. */

@@ -5,8 +5,11 @@ import { IDIOMA_PADRAO, IDIOMAS } from './src/common/i18n/idioma.constant'
 const EH_DESENVOLVIMENTO = process.env.NODE_ENV === 'development'
 const EH_PREVIEW_VERCEL = process.env.VERCEL_ENV === 'preview'
 
-/** Domínios externos liberados. Novos domínios de mídia entram aqui e em images.remotePatterns. */
-const ORIGENS_IMAGEM = ['https://images.unsplash.com']
+/**
+ * Domínios externos liberados. Novos domínios de mídia entram aqui e em images.remotePatterns.
+ * Hoje as imagens são locais (public/trabalhos), servidas pela própria origem.
+ */
+const ORIGENS_IMAGEM: string[] = []
 const ORIGENS_VIDEO = ['https://www.youtube-nocookie.com', 'https://player.vimeo.com']
 const ORIGENS_FERRAMENTA_PREVIEW = EH_PREVIEW_VERCEL ? ['https://vercel.live'] : []
 
@@ -26,9 +29,13 @@ const POLITICA_CONTEUDO = [
   ...(process.env.VERCEL ? ['upgrade-insecure-requests'] : []),
 ].join('; ')
 
-/** Caminhos que não levam prefixo de idioma: idiomas, assets do Next e arquivos de SEO. */
+/** Pastas de public/ servidas como arquivos estáticos (mídia local dos trabalhos). */
+const PASTAS_PUBLICAS = ['trabalhos', 'destaques', 'sobre']
+
+/** Caminhos que não levam prefixo de idioma: idiomas, public/, assets do Next e arquivos de SEO. */
 const CAMINHOS_SEM_IDIOMA = [
   ...IDIOMAS.map((idioma) => `${idioma}(?:/|$)`),
+  ...PASTAS_PUBLICAS.map((pasta) => `${pasta}/`),
   '_next',
   'api',
   'icon',

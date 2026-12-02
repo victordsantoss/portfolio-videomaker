@@ -1,9 +1,15 @@
 import type { IImagemModel } from './midia.model'
 
 export interface IContatosModel {
-  email: string
+  email?: string
   whatsapp?: string
   instagram?: string
+}
+
+/** Publicação de um trabalho escolhida para o visor do hero. */
+export interface IReferenciaDestaqueModel {
+  projeto: string
+  publicacao: string
 }
 
 export interface IItemTextoModel {
@@ -35,11 +41,11 @@ export interface IPerfilModel {
   hero: {
     linhasTitulo: string[]
     subtitulo: string
-    local: string
-    imagem: IImagemModel
+    local?: string
+    destaques: IReferenciaDestaqueModel[]
   }
   sobre: {
-    foto: IImagemModel
+    foto?: IImagemModel
     paragrafos: string[]
     fatos: IFatoModel[]
   }

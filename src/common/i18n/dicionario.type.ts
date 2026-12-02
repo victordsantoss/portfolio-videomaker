@@ -1,4 +1,4 @@
-import type { CategoriaProjetoEnum } from '../enums/projeto.enum'
+import type { FormatoPublicacaoEnum } from '../enums/projeto.enum'
 
 /** Textos de interface de um idioma. Conteúdo editorial (projetos, bio) fica em src/content. */
 export interface IDicionario {
@@ -11,6 +11,7 @@ export interface IDicionario {
     inicio: string
     trabalhos: string
     sobre: string
+    servicos: string
     contato: string
     abrirMenu: string
     fecharMenu: string
@@ -23,7 +24,12 @@ export interface IDicionario {
   }
   inicio: {
     verTrabalhos: string
+    faleComigo: string
     trabalhos: string
+    trabalhosDescricao: string
+    /** Ex.: "Ver mais trabalhos (4)". */
+    verMaisTrabalhos: (quantidade: number) => string
+    verMenosTrabalhos: string
     verProjeto: string
     sobre: string
     servicos: string
@@ -33,30 +39,45 @@ export interface IDicionario {
     contatoTitulo: string
     contatoDescricao: string
   }
+  hero: {
+    pedirOrcamento: string
+    /** Prefixo da legenda da imagem do hero (ex.: "Trabalho para" Isadora França). */
+    trabalhoPara: string
+    /** Rótulo da lista de clientes no hero. */
+    clientes: string
+    verTrabalho: string
+    pausar: string
+    reproduzir: string
+  }
   contato: {
     email: string
     whatsapp: string
+    telefone: string
     instagram: string
     abreEmNovaAba: string
+    /** Primeira mensagem já escrita ao abrir o WhatsApp. */
+    mensagemWhatsapp: string
   }
   projeto: {
     todosOsTrabalhos: string
-    categoria: string
-    ano: string
-    cliente: string
-    local: string
+    data: string
+    publicacoes: string
+    formatos: string
+    abrirNoInstagram: string
+    /** Ex.: "4 publicações". */
+    contarPublicacoes: (quantidade: number) => string
+    /** Ex.: "1 reel", "3 posts". */
+    contarFormato: (formato: FormatoPublicacaoEnum, quantidade: number) => string
+    semImagem: string
     assistir: string
     assistirTitulo: string
-    contexto: string
-    objetivo: string
-    papel: string
     registros: string
     creditos: string
     outrosProjetos: string
     anterior: string
     proximo: string
   }
-  categorias: Record<CategoriaProjetoEnum, string>
+  formatosPublicacao: Record<FormatoPublicacaoEnum, string>
   estados: {
     carregando: string
     naoEncontradoTitulo: string

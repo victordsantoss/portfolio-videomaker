@@ -1,31 +1,36 @@
 ---
+
 name: novo-projeto
-description: Adiciona ou substitui um projeto do portfólio em src/content/projetos.json, com textos em pt e en, mídia liberada na CSP e verificação. Use quando o Victor pedir para incluir, trocar ou remover um trabalho.
+description: Adiciona ou substitui um trabalho do portfólio em src/content/projetos.json (cliente com publicações do Instagram), com thumbnails locais e verificação. Use quando o Victor pedir para incluir, trocar ou remover um trabalho.
 ---
 
-# Adicionar ou trocar um projeto do portfólio
+# Adicionar ou trocar um trabalho do portfólio
 
-1. **Junte o material com o Victor.** Título, categoria, ano, cliente (opcional), local, resumo de uma frase,
-   contexto, objetivo, papel do videomaker, créditos, capa, frames e link do vídeo. Se faltar algo, pergunte.
-   Não invente dados reais (clientes, créditos, métricas).
+Cada trabalho é um cliente, marca ou projeto com as publicações feitas para ele.
 
-2. **Categoria:** um valor de `CategoriaProjetoEnum` (`src/common/enums/projeto.enum.ts`): CURTA, VIDEOCLIPE,
-   AEREO, EVENTO, COMERCIAL ou LIFESTYLE. Categoria nova entra no enum e nos dois dicionários
-   (`src/common/i18n/dicionarios/`), senão o teste do dicionário falha.
+1. **Junte o material com o Victor.** Nome do cliente, links das publicações (posts `/p/` ou reels `/reel/` do
+   Instagram) e, se houver, descrição do cliente, ano, resumo, créditos. Se faltar algo, deixe de fora.
+   Não invente dados (títulos, legendas, contexto, clientes, créditos, métricas).
 
-3. **Escreva a entrada em `src/content/projetos.json`.** Siga o formato das entradas existentes:
-   - `slug` em kebab-case, único (vira a URL `/pt/projetos/<slug>`);
-   - todo texto como `{ "pt": "...", "en": "..." }`, com tradução natural, não literal;
-   - textos curtos: resumo com uma frase, contexto e objetivo com uma ou duas;
-   - `video`: `{ "plataforma": "youtube" | "vimeo", "id": "<id do vídeo>" }`;
-   - `alt` descritivo em cada imagem, nos dois idiomas;
-   - `ehDestaque: true` para aparecer na home. A posição no array define a ordem e o formato na composição.
+2. **Baixe as thumbnails** para `public/trabalhos/<slug>/<código>.jpg`:
+   `curl -sL -A "<user agent de navegador>" -o public/trabalhos/<slug>/<código>.jpg "https://www.instagram.com/p/<código>/media/?size=l"`
+   (funciona também para reels). Abra cada imagem e escreva um `alt` só com o que é visível, em pt e en.
+
+3. **Escreva a entrada em `src/content/projetos.json`**, no formato das existentes:
+   - `slug` em kebab-case, único (vira `/pt/projetos/<slug>`);
+   - `titulo`: o nome como string (igual nos dois idiomas) ou `{ "pt", "en" }`;
+   - `descricao` opcional `{ "pt", "en" }` (quem é o cliente, como ele informou);
+   - `publicacoes`: `[{ "url": "<link>", "thumbnail": { "url": "/trabalhos/...", "alt": { "pt", "en" } } }]`.
+     O formato (Reel/Post) é lido do link;
+   - opcionais: `ano`, `resumo`, `capa` (senão vale a thumbnail da 1ª publicação), `video`, `registros`, `creditos`;
+   - `ehDestaque: true` para aparecer na home. A posição no array define a ordem.
 
 4. **Mídia de outro domínio:** inclua a origem em `ORIGENS_IMAGEM` ou `ORIGENS_VIDEO` no `next.config.ts`.
+   Nova pasta em `public/`: inclua em `PASTAS_PUBLICAS`.
 
 5. **Verifique:** `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` (o build valida o JSON com Zod e
-   aponta o campo inválido) e, se mudou a quantidade de projetos, ajuste a contagem em `e2e/portfolio.spec.ts`
+   aponta o campo inválido) e, se mudou a quantidade de trabalhos, ajuste a contagem em `e2e/portfolio.spec.ts`
    e rode `pnpm test:e2e`.
 
 6. **Publique:** commit em português no padrão `feat: ...` e push na `main`; a Vercel publica sozinha.
-   Confira a página do projeto em produção.
+   Confira a página do trabalho em produção.

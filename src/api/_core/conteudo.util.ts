@@ -8,17 +8,37 @@ export const textoLocalizadoSchema = z.object({
   en: z.string().trim().min(1),
 }) satisfies z.ZodType<Record<TIdioma, string>>
 
+/** Nome próprio (cliente, marca) escrito uma vez só, ou texto com versão em cada idioma. */
+export const textoFixoOuLocalizadoSchema = z.union([
+  z.string().trim().min(1),
+  textoLocalizadoSchema,
+])
+
+/** Endereço de mídia: URL absoluta de um domínio liberado ou caminho de um arquivo em public/. */
+export const enderecoMidiaSchema = z.union([
+  z.url(),
+  z
+    .string()
+    .regex(/^\/(?!\/)\S+$/, 'Use uma URL absoluta ou um caminho de public/ começando com /.'),
+])
+
 export const imagemConteudoSchema = z.object({
-  url: z.url(),
+  url: enderecoMidiaSchema,
   alt: textoLocalizadoSchema,
 })
 
 export type TTextoLocalizado = z.infer<typeof textoLocalizadoSchema>
 export type TImagemConteudo = z.infer<typeof imagemConteudoSchema>
+export type TTextoFixoOuLocalizado = z.infer<typeof textoFixoOuLocalizadoSchema>
 
 /** Escolhe a versão do texto no idioma pedido. */
 export function localizar<TValor>(texto: Record<TIdioma, TValor>, idioma: TIdioma): TValor {
   return texto[idioma]
+}
+
+/** Resolve um texto que pode ser fixo (igual em todos os idiomas) ou localizado. */
+export function localizarTexto(texto: TTextoFixoOuLocalizado, idioma: TIdioma): string {
+  return typeof texto === 'string' ? texto : localizar(texto, idioma)
 }
 
 /** Valida um conteúdo local e explica onde está o erro, para o build falhar com uma mensagem útil. */

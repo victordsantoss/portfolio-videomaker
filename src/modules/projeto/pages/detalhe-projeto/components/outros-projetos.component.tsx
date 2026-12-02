@@ -4,6 +4,7 @@ import type { IProjetoModel } from '@/common/models/projeto.model'
 
 import { CartaoProjeto } from '../../../components/cartao-projeto.component'
 import { ProjetoPaginas } from '../../../domain/navegacao.constant'
+import { resumirFormatos } from '../../../utils/formatos-projeto.util'
 
 interface IProps {
   idioma: TIdioma
@@ -19,17 +20,17 @@ export function OutrosProjetos({ idioma, projetos, textos }: Readonly<IProps>) {
       <h2 id="outros-titulo" className="titulo-secao mb-12 text-[1.75rem] md:text-[2.25rem]">
         {textos.projeto.outrosProjetos}
       </h2>
-      <ul className="grid gap-14 md:grid-cols-3 md:gap-6">
+      <ul className="grid gap-14 sm:grid-cols-3 sm:gap-6">
         {projetos.map((projeto) => (
           <li key={projeto.slug}>
             <CartaoProjeto
               projeto={projeto}
               href={ProjetoPaginas.detalhe(idioma, projeto.slug)}
-              rotuloCategoria={textos.categorias[projeto.categoria]}
+              meta={resumirFormatos(projeto.publicacoes, textos.projeto.contarFormato)}
+              textoSemImagem={textos.projeto.semImagem}
               classeQuadro="aspect-[4/5]"
               sizes="(min-width: 48rem) 30vw, 100vw"
               tamanho="compacto"
-              mostrarResumo={false}
             />
           </li>
         ))}
