@@ -5,7 +5,12 @@ import type { IProjetoModel } from '@/common/models/projeto.model'
 import { cn } from '@/common/utils/classes.util'
 import { formatarMesAno } from '@/common/utils/data.util'
 import { Ancoras } from '@/common/utils/rotas.util'
-import { LinhaTrabalho, ProjetoPaginas, resumirFormatos } from '@/modules/projeto'
+import {
+  LinhaTrabalho,
+  montarTextosFrame,
+  ProjetoPaginas,
+  resumirFormatos,
+} from '@/modules/projeto'
 
 import { TrabalhosExpansiveis } from './trabalhos-expansiveis.component'
 
@@ -35,9 +40,8 @@ export function TrabalhosSelecionados({ idioma, projetos, textos }: Readonly<IPr
         data={projeto.data ? formatarMesAno(projeto.data, idioma) : undefined}
         textos={{
           verTrabalho: textos.inicio.verProjeto,
-          semImagem: textos.projeto.semImagem,
-          abreEmNovaAba: textos.contato.abreEmNovaAba,
           formatos: textos.formatosPublicacao,
+          frame: montarTextosFrame(textos),
         }}
       />
     </li>

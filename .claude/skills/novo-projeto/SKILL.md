@@ -22,6 +22,11 @@ Cada trabalho é um cliente, marca ou projeto com as publicações feitas para e
    - `descricao` opcional `{ "pt", "en" }` (quem é o cliente, como ele informou);
    - `publicacoes`: `[{ "url": "<link>", "thumbnail": { "url": "/trabalhos/...", "alt": { "pt", "en" } } }]`.
      O formato (Reel/Post) é lido do link;
+   - **vídeo local** (perfil privado ou arquivo enviado pelo cliente): comprima com ffmpeg (comando em
+     `docs/decisoes.md`), salve `public/trabalhos/<slug>/video-0N.mp4` + pôster `.jpg` e cadastre
+     `{ "video": "/trabalhos/...mp4", "thumbnail": { ... } }` (o `url` pode faltar quando há `video`).
+     Original pesado vai para `material-bruto/` (fora do git). O preview em modal já toca os dois tipos;
+   - `instagram` opcional: usuário do perfil do cliente, sem @ (aparece na ficha do detalhe);
    - opcionais: `ano`, `resumo`, `capa` (senão vale a thumbnail da 1ª publicação), `video`, `registros`, `creditos`;
    - `ehDestaque: true` para aparecer na home. A posição no array define a ordem.
 

@@ -23,17 +23,17 @@
         "publicacao": "https://www.instagram.com/reel/DfF5i4RswKd/"
       },
       {
-        "projeto": "ragi-engenheiro",
-        "publicacao": "https://www.instagram.com/p/DfsJ8IzJ5jY/"
+        "projeto": "ritmo-de-rua",
+        "publicacao": "https://www.instagram.com/reel/Dakx77rg5_C/"
       }
     ]
   },
   "sobre": {
     "foto": {
-      "url": "/sobre/foto-provisoria.jpg",
+      "url": "/sobre/matheus.jpg",
       "alt": {
-        "pt": "Espaço reservado para a foto de Matheus dos Santos Lucas",
-        "en": "Placeholder for a photo of Matheus dos Santos Lucas"
+        "pt": "Matheus dos Santos Lucas, de camisa lilás e calça azul-marinho, em pé com as mãos juntas",
+        "en": "Matheus dos Santos Lucas in a lilac shirt and navy trousers, standing with his hands clasped"
       }
     },
     "paragrafos": [

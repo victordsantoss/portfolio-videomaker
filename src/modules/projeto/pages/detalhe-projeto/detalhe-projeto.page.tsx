@@ -6,12 +6,14 @@ import { notFound } from 'next/navigation'
 import { projetoService } from '@/api/resources/projeto/server/projeto.service'
 import { obterDicionario } from '@/common/i18n/dicionario.util'
 import type { TIdioma } from '@/common/i18n/idioma.constant'
+import { criarLinkInstagram } from '@/common/utils/contato.util'
 import { formatarMesAno } from '@/common/utils/data.util'
 import { Ancoras, Rotas } from '@/common/utils/rotas.util'
 
 import { ProjetoPaginas } from '../../domain/navegacao.constant'
 import { resumirFormatos } from '../../utils/formatos-projeto.util'
 import { gerarMetadadosProjeto } from '../../utils/projeto-metadados.util'
+import { montarTextosFrame } from '../../utils/textos-frame.util'
 import { encontrarVizinhos, selecionarOutrosProjetos } from '../../utils/vizinhos-projeto.util'
 import { CreditosProjeto } from './components/creditos-projeto.component'
 import { FichaProjeto } from './components/ficha-projeto.component'
@@ -47,6 +49,16 @@ export async function DetalheProjetoPage({ idioma, slug }: Readonly<IProps>) {
     },
     ...(projeto.data
       ? [{ rotulo: textos.projeto.data, valor: formatarMesAno(projeto.data, idioma) }]
+      : []),
+    ...(projeto.instagram
+      ? [
+          {
+            rotulo: textos.projeto.perfil,
+            valor: `@${projeto.instagram}`,
+            href: criarLinkInstagram(projeto.instagram),
+            textoNovaAba: textos.contato.abreEmNovaAba,
+          },
+        ]
       : []),
   ]
 
@@ -93,13 +105,12 @@ export async function DetalheProjetoPage({ idioma, slug }: Readonly<IProps>) {
       ) : null}
 
       <PublicacoesProjeto
+        tituloProjeto={projeto.titulo}
         publicacoes={projeto.publicacoes}
         textos={{
           titulo: textos.projeto.publicacoes,
-          abrirNoInstagram: textos.projeto.abrirNoInstagram,
-          abreEmNovaAba: textos.contato.abreEmNovaAba,
-          semImagem: textos.projeto.semImagem,
           formatos: textos.formatosPublicacao,
+          frame: montarTextosFrame(textos),
         }}
       />
 

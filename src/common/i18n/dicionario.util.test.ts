@@ -20,6 +20,7 @@ describe('obterDicionario', () => {
     expect(projeto.contarPublicacoes(4)).toBe('4 publicações')
     expect(projeto.contarFormato(FormatoPublicacaoEnum.REEL, 1)).toBe('1 reel')
     expect(projeto.contarFormato(FormatoPublicacaoEnum.POST, 3)).toBe('3 posts')
+    expect(projeto.contarFormato(FormatoPublicacaoEnum.VIDEO, 3)).toBe('3 vídeos')
   })
 
   it('devolve o dicionário do idioma pedido', () => {

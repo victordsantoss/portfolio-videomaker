@@ -52,14 +52,27 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
   só aparecem quando cadastrados: nada sobre os trabalhos é inventado. As categorias antigas (curta, videoclipe...)
   saíram junto com a lista de serviços substituída.
 - O formato (Reel ou Post) é lido do link (`/reel/` ou `/p/`) em `common/utils/publicacao.util.ts`; não é digitado.
-- **Sem embed do Instagram:** cada publicação é um link externo para o post. Não carrega script nem iframe de
-  terceiros e a CSP de frames não mudou.
+- **Preview em modal (substitui "sem embed"):** cada frame é um botão que abre a prévia no próprio site
+  (`FramePublicacao` + `PreviewPublicacao`, em `modules/projeto/components`, sobre o `ui/dialog.tsx` do Base UI). O
+  conteúdo só monta quando o modal abre e segue esta ordem: (1) o arquivo do vídeo (`video`), com controles nativos;
+  (2) o embed oficial do Instagram (`https://www.instagram.com/{p|reel}/<código>/embed/`, gerado no mapper por
+  `criarUrlIncorporacaoInstagram`), sem o script `embed.js`; (3) a capa com o aviso "prévia indisponível". O link
+  "Abrir no Instagram" fica sempre no rodapé, como saída para post privado ou que o Instagram não deixe incorporar.
+  A CSP libera `https://www.instagram.com` em `frame-src` (`ORIGENS_INCORPORACAO` no `next.config.ts`). Nada é
+  carregado do Instagram antes do clique. Fechar (botão, Esc, clique fora) desmonta o player e devolve o foco ao frame.
+- **Vídeos locais (perfil privado):** uma publicação pode não ter `url` quando houver `video` (o schema exige um dos
+  dois). O formato vira "Vídeo". Hoje é o caso do IJMELC, cujo perfil é privado: os 3 vídeos enviados em 4K HEVC
+  (~945 MB) foram convertidos com ffmpeg para H.264 720×1280, CRF 26, `faststart`, AAC 128k (42, 26 e 8 MB) e
+  ficam em `public/trabalhos/ijmelc/video-0N.mp4`, com pôster `video-0N.jpg` (frame de 2 s). Os originais ficam em
+  `material-bruto/`, fora do git (o GitHub recusa arquivos acima de 100 MB). Comando usado:
+  `ffmpeg -i <original> -vf "scale=720:-2,format=yuv420p" -c:v libx264 -crf 26 -preset slow -movflags +faststart -c:a aac -b:a 128k <saida>.mp4`.
+- **Perfil do cliente:** o trabalho aceita `instagram` (usuário, sem @); a ficha do detalhe mostra o link.
 - **Thumbnails locais:** os frames foram baixados das publicações e ficam em `public/trabalhos/<slug>/<código>.jpg`
   (URLs do CDN do Instagram expiram). `imagemConteudoSchema` aceita caminhos de `public/` além de URLs absolutas.
   Pastas de `public/` precisam constar em `PASTAS_PUBLICAS` no `next.config.ts`, senão o redirecionamento de idioma
   as captura.
-- **Destaques da seção Trabalhos:** só os trabalhos com `ehDestaque: true` aparecem de cara (hoje Bayma Advocacia,
-  Isadora França e Ragi Engenheiro); o restante fica atrás do botão "Ver mais trabalhos (n)"
+- **Destaques da seção Trabalhos:** só os trabalhos com `ehDestaque: true` aparecem de cara (hoje Dr. Felipe Bayma,
+  Dra. Isadora França Neves e Engenheiro Ragi); o restante fica atrás do botão "Ver mais trabalhos (n)"
   (`trabalhos-expansiveis.component.tsx`). O conteúdo escondido já vem no HTML (buscadores o leem); ao abrir, o foco
   vai para o primeiro trabalho revelado. Sem nenhum destaque marcado, todos aparecem e não há botão.
 - A mídia é vertical (9:16), então a home trocou a composição de 6 posições em formatos de cinema por uma linha por
@@ -67,8 +80,8 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
 
 ## Hero: imagem + texto direto
 
-- Duas colunas: à esquerda, uma imagem grande de um trabalho real (o 1º item de `perfil.json → hero.destaques`, hoje
-  Isadora França) com legenda e link para o trabalho; à direita, a frase direta (`hero.linhasTitulo`, tirada do texto
+- Duas colunas: à esquerda, uma imagem grande de um trabalho real (o 1º item de `perfil.json → hero.destaques`; a ordem
+  é Isadora, Bayma, Ritmo de Rua e só o 1º aparece) com legenda e link para o trabalho; à direita, a frase direta (`hero.linhasTitulo`, tirada do texto
   do Sobre), a linha de apoio (`hero.subtitulo`), o botão "Pedir orçamento" (abre o WhatsApp) e os clientes como links.
   Acima da frase, "nome · especialidade", para o visitante saber de cara quem é o profissional; a legenda da imagem
   diz "Trabalho para <cliente>", para não parecer que o site é do cliente. No celular a imagem vem primeiro.
@@ -77,6 +90,8 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
   `clamp(1.25rem, 7.5cqw, 3.5rem)` e nenhuma linha quebra de 320 px para cima. Se o texto mudar, refaça essa conta.
 - **Vídeo:** quando a publicação em destaque ganhar `video` (MP4 em `public/destaques/`), ele toca no mesmo quadro,
   mudo e em loop, com botão de pausa; com movimento reduzido não toca sozinho (`video-hero.component.tsx`).
+- Títulos dos clientes com o nome completo informado (ex.: "Dr. Felipe Bayma", "Janaína Moura Bayma"); os slugs
+  antigos (`bayma-advocacia`, `janyana-bayma`) ficaram para não quebrar links já publicados.
 - Substituiu o visor "monitor + timeline" e a cartela de frames, que foram removidos.
 
 ## Conteúdo provisório
@@ -89,11 +104,11 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
   `src/content/projetos.json`), pedidos pelo Victor só para compor o layout. Substituir pelos dados reais do Matheus.
   Enquanto isso, o lorem ipsum também aparece na descrição para SEO de cada página de trabalho.
 
-O nome, o Sobre, os serviços, os trabalhos e o contato já são do Matheus dos Santos Lucas. Ainda faltam:
+A foto do Sobre já é real: `public/sobre/matheus.jpg` é um recorte do tronco para cima (752×940, 4:5) do original
+em `material-bruto/matheus.png`. O nome, o Sobre, os serviços, os trabalhos e o contato já são do Matheus dos Santos Lucas. Ainda faltam:
 
 - E-mail profissional (o campo `contatos.email` é opcional e o canal some sem ele).
-- Foto para o Sobre: hoje é uma silhueta provisória (`public/sobre/foto-provisoria.jpg`); trocar em
-  `perfil.json → sobre.foto`. frame ou vídeo horizontal para o hero, logo.
+- Frame ou vídeo horizontal para o hero, logo.
 - Ano, resumo e créditos de cada trabalho, se ele quiser exibir.
 - Ao adicionar mídia de outro domínio, inclua a origem em `ORIGENS_IMAGEM` / `ORIGENS_VIDEO` no `next.config.ts`
   (CSP e `images.remotePatterns`).

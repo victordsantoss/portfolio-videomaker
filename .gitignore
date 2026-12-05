@@ -11,3 +11,6 @@ next-env.d.ts
 playwright-report
 test-results
 .DS_Store
+
+# Originais pesados (vídeos 4K, fotos) fora do git
+material-bruto

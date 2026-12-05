@@ -26,26 +26,35 @@ test.describe('navegação', () => {
     await page.goto('/pt')
     const trabalhos = page.locator('#trabalhos')
     await expect(trabalhos.locator('article:visible')).toHaveCount(3)
-    const verMais = trabalhos.getByRole('button', { name: 'Ver mais trabalhos (4)' })
+    const verMais = trabalhos.getByRole('button', { name: 'Ver mais trabalhos (8)' })
     await expect(verMais).toHaveAttribute('aria-expanded', 'false')
     await verMais.click()
-    await expect(trabalhos.locator('article:visible')).toHaveCount(7)
+    await expect(trabalhos.locator('article:visible')).toHaveCount(11)
     await expect(trabalhos.getByRole('button', { name: 'Ver menos' })).toHaveAttribute(
       'aria-expanded',
       'true',
     )
-    await expect(trabalhos.getByRole('link', { name: /^Janyana Bayma/ })).toBeFocused()
+    await expect(trabalhos.getByRole('link', { name: /^Janaína Moura Bayma/ })).toBeFocused()
     await trabalhos.getByRole('button', { name: 'Ver menos' }).click()
     await expect(trabalhos.locator('article:visible')).toHaveCount(3)
   })
 
-  test('na home, cada frame é um link próprio para a publicação', async ({ page }) => {
+  test('na home, cada frame abre a prévia da publicação', async ({ page }) => {
     await page.goto('/pt')
     const linha = page.locator('#trabalhos article').first()
-    const frames = linha.locator('a[href^="https://www.instagram.com/"]')
-    await expect(frames).toHaveCount(4)
-    await expect(frames.first()).toHaveAttribute('target', '_blank')
-    await expect(linha.getByRole('link', { name: /^Bayma Advocacia/ })).toHaveAttribute(
+    const frames = linha.getByRole('button', { name: /Ver prévia/ })
+    await expect(frames).toHaveCount(3)
+    await frames.first().click()
+    const preview = page.getByRole('dialog')
+    await expect(preview).toBeVisible()
+    await expect(preview.locator('iframe')).toHaveAttribute(
+      'src',
+      'https://www.instagram.com/reel/DfF5i4RswKd/embed/',
+    )
+    await page.keyboard.press('Escape')
+    await expect(preview).toBeHidden()
+    await expect(frames.first()).toBeFocused()
+    await expect(linha.getByRole('link', { name: /^Dr\. Felipe Bayma/ })).toHaveAttribute(
       'href',
       '/pt/projetos/bayma-advocacia',
     )
@@ -66,23 +75,50 @@ test.describe('navegação', () => {
     await expect(contato.locator('a[href^="mailto:"]')).toHaveCount(0)
   })
 
-  test('abre o detalhe de um trabalho e leva às publicações no Instagram', async ({ page }) => {
+  test('abre o detalhe de um trabalho e a prévia com link para o Instagram', async ({ page }) => {
     await page.goto('/pt')
     await page
       .locator('#trabalhos')
-      .getByRole('link', { name: /^Bayma Advocacia/ })
+      .getByRole('link', { name: /^Dr\. Felipe Bayma/ })
       .click()
     await expect(page).toHaveURL(/\/pt\/projetos\/bayma-advocacia$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Bayma Advocacia' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Dr. Felipe Bayma' })).toBeVisible()
     const publicacoes = page
       .getByRole('region', { name: 'Publicações' })
-      .locator('a[href^="https://www.instagram.com/"][target="_blank"]')
-    await expect(publicacoes).toHaveCount(4)
-    await expect(publicacoes.first()).toHaveAttribute(
-      'href',
-      'https://www.instagram.com/reel/DfF5i4RswKd/',
-    )
+      .getByRole('button', { name: /Ver prévia/ })
+    await expect(publicacoes).toHaveCount(3)
+    await publicacoes.first().click()
+    const preview = page.getByRole('dialog')
+    await expect(preview.getByRole('heading')).toHaveText('Dr. Felipe Bayma · Reel 01')
+    const instagram = preview.getByRole('link', { name: /Abrir no Instagram/ })
+    await expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/reel/DfF5i4RswKd/')
+    await expect(instagram).toHaveAttribute('target', '_blank')
+    await preview.getByRole('button', { name: 'Fechar prévia' }).click()
+    await expect(preview).toBeHidden()
     await expect(page.getByRole('link', { name: /Próximo trabalho/ })).toBeVisible()
+  })
+
+  test('vídeos locais (perfil privado) tocam no próprio site', async ({ page }) => {
+    await page.goto('/pt/projetos/ijmelc')
+    await expect(page.getByRole('link', { name: /@institutojardinsmangueiral/ })).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/institutojardinsmangueiral/',
+    )
+    const videos = page
+      .getByRole('region', { name: 'Publicações' })
+      .getByRole('button', { name: /Ver prévia/ })
+    await expect(videos).toHaveCount(3)
+    await videos.nth(1).click()
+    const preview = page.getByRole('dialog')
+    const video = preview.locator('video')
+    await expect(video).toHaveAttribute('src', '/trabalhos/ijmelc/video-02.mp4')
+    await expect(video).toHaveAttribute('controls', '')
+    await expect(preview.locator('iframe')).toHaveCount(0)
+    await expect(preview.getByRole('link', { name: /Abrir no Instagram/ })).toHaveCount(0)
+    const resposta = await page.request.get('/trabalhos/ijmelc/video-02.mp4', {
+      headers: { Range: 'bytes=0-1023' },
+    })
+    expect(resposta.status()).toBeLessThan(300)
   })
 
   test('mostra a página não encontrada no idioma certo', async ({ page }) => {
@@ -104,15 +140,14 @@ test.describe('hero', () => {
     await page.goto('/pt')
     const hero = page.locator('section[aria-labelledby="hero-titulo"]')
     await expect(hero).toContainText('Matheus dos Santos Lucas · Videomaker')
-    await expect(hero).toContainText('Trabalho para Isadora França')
-    await expect(hero.getByRole('link', { name: /Ver trabalho: Isadora França/ })).toHaveAttribute(
-      'href',
-      '/pt/projetos/isadora-franca',
-    )
+    await expect(hero).toContainText('Trabalho para Dra. Isadora França Neves')
+    await expect(
+      hero.getByRole('link', { name: /Ver trabalho: Dra\. Isadora França Neves/ }),
+    ).toHaveAttribute('href', '/pt/projetos/isadora-franca')
     const orcamento = hero.getByRole('link', { name: /Pedir orçamento/ })
     await expect(orcamento).toHaveAttribute('href', /^https:\/\/wa\.me\/5561993774395\?text=/)
     await expect(orcamento).toHaveAttribute('target', '_blank')
-    await expect(hero.getByRole('list').getByRole('link')).toHaveCount(7)
+    await expect(hero.getByRole('list').getByRole('link')).toHaveCount(11)
   })
 })
 

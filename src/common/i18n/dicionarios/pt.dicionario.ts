@@ -63,10 +63,11 @@ export const DICIONARIO_PT: IDicionario = {
     publicacoes: 'Publicações',
     formatos: 'Formatos',
     abrirNoInstagram: 'Abrir no Instagram',
+    perfil: 'Perfil',
     contarPublicacoes: (quantidade) =>
       quantidade === 1 ? '1 publicação' : `${quantidade} publicações`,
     contarFormato: (formato, quantidade) =>
-      `${quantidade} ${formato === FormatoPublicacaoEnum.REEL ? 'reel' : 'post'}${quantidade === 1 ? '' : 's'}`,
+      `${quantidade} ${{ [FormatoPublicacaoEnum.REEL]: 'reel', [FormatoPublicacaoEnum.POST]: 'post', [FormatoPublicacaoEnum.VIDEO]: 'vídeo' }[formato]}${quantidade === 1 ? '' : 's'}`,
     semImagem: 'Imagem em breve',
     assistir: 'Assistir',
     assistirTitulo: 'Assistir ao vídeo',
@@ -79,6 +80,13 @@ export const DICIONARIO_PT: IDicionario = {
   formatosPublicacao: {
     [FormatoPublicacaoEnum.REEL]: 'Reel',
     [FormatoPublicacaoEnum.POST]: 'Post',
+    [FormatoPublicacaoEnum.VIDEO]: 'Vídeo',
+  },
+  preview: {
+    abrir: 'Ver prévia',
+    fechar: 'Fechar prévia',
+    indisponivel: 'A prévia desta publicação não está disponível.',
+    tituloIncorporacao: 'Publicação do Instagram',
   },
   estados: {
     carregando: 'Carregando',

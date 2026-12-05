@@ -64,6 +64,8 @@ export interface IDicionario {
     publicacoes: string
     formatos: string
     abrirNoInstagram: string
+    /** Rótulo da ficha com o perfil do cliente no Instagram. */
+    perfil: string
     /** Ex.: "4 publicações". */
     contarPublicacoes: (quantidade: number) => string
     /** Ex.: "1 reel", "3 posts". */
@@ -78,6 +80,16 @@ export interface IDicionario {
     proximo: string
   }
   formatosPublicacao: Record<FormatoPublicacaoEnum, string>
+  /** Preview de uma publicação em modal (vídeo local ou embed do Instagram). */
+  preview: {
+    /** Nome acessível do frame que abre o preview (ex.: "Ver prévia"). */
+    abrir: string
+    fechar: string
+    /** Aviso quando não há vídeo local nem embed possível. */
+    indisponivel: string
+    /** Nome do iframe do Instagram. */
+    tituloIncorporacao: string
+  }
   estados: {
     carregando: string
     naoEncontradoTitulo: string

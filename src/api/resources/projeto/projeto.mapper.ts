@@ -2,7 +2,10 @@ import { PlataformaVideoEnum } from '@/common/enums/projeto.enum'
 import type { TIdioma } from '@/common/i18n/idioma.constant'
 import type { IImagemModel, IVideoModel } from '@/common/models/midia.model'
 import type { IProjetoModel, IPublicacaoModel } from '@/common/models/projeto.model'
-import { detectarFormatoPublicacao } from '@/common/utils/publicacao.util'
+import {
+  criarUrlIncorporacaoInstagram,
+  detectarFormatoPublicacao,
+} from '@/common/utils/publicacao.util'
 
 import { localizar, localizarTexto, type TImagemConteudo } from '../../_core/conteudo.util'
 import type { TProjetoConteudoDto } from './projeto.dto'
@@ -28,6 +31,7 @@ export const ProjetoMapper = {
       slug: dto.slug,
       titulo: localizarTexto(dto.titulo, idioma),
       descricao: dto.descricao ? localizar(dto.descricao, idioma) : undefined,
+      instagram: dto.instagram,
       data: dto.data,
       resumo: dto.resumo ? localizar(dto.resumo, idioma) : undefined,
       capa,
@@ -53,6 +57,7 @@ export const ProjetoMapper = {
         ? ProjetoMapper.paraImagem(publicacao.thumbnail, idioma)
         : undefined,
       video: publicacao.video,
+      urlIncorporacao: criarUrlIncorporacaoInstagram(publicacao.url),
     }
   },
 

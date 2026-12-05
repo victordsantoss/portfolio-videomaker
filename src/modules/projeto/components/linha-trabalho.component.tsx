@@ -3,7 +3,9 @@ import Link from 'next/link'
 
 import type { FormatoPublicacaoEnum } from '@/common/enums/projeto.enum'
 import type { IProjetoModel } from '@/common/models/projeto.model'
+import { identificarPublicacao } from '@/common/utils/publicacao.util'
 
+import type { TTextosFrame } from '../utils/textos-frame.util'
 import { FramePublicacao } from './frame-publicacao.component'
 
 interface IProps {
@@ -16,9 +18,8 @@ interface IProps {
   data?: string
   textos: {
     verTrabalho: string
-    semImagem: string
-    abreEmNovaAba: string
     formatos: Record<FormatoPublicacaoEnum, string>
+    frame: TTextosFrame
   }
 }
 
@@ -28,7 +29,7 @@ const MAXIMO_FRAMES = 4
 /**
  * Um cliente por linha, como uma folha de contato: a ficha à esquerda e os frames verticais
  * das publicações lado a lado. Cada peça é um link próprio, com a sua animação:
- * a ficha leva ao detalhe do trabalho e cada frame abre a publicação no Instagram.
+ * a ficha leva ao detalhe do trabalho e cada frame abre a prévia da publicação.
  */
 export function LinhaTrabalho({ projeto, numero, href, meta, data, textos }: Readonly<IProps>) {
   const frames = projeto.publicacoes.slice(0, MAXIMO_FRAMES)
@@ -73,20 +74,23 @@ export function LinhaTrabalho({ projeto, numero, href, meta, data, textos }: Rea
 
       {/* Tira de frames: rola na horizontal no celular e vira uma grade de 4 nas telas largas. */}
       <ul className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pt-2 [scrollbar-width:none] md:col-span-8 md:mx-0 md:grid md:grid-cols-4 md:gap-3 md:overflow-visible md:px-0">
-        {frames.map((publicacao, indice) => (
-          <li key={publicacao.url} className="w-[38%] shrink-0 snap-start sm:w-[28%] md:w-auto">
-            <FramePublicacao
-              publicacao={publicacao}
-              sizes="(min-width: 92rem) 15rem, (min-width: 48rem) 16vw, 38vw"
-              textos={{ semImagem: textos.semImagem, abreEmNovaAba: textos.abreEmNovaAba }}
-              legenda={
-                <span className="sr-only">
-                  {`${projeto.titulo}, ${textos.formatos[publicacao.formato]} ${String(indice + 1).padStart(2, '0')}`}
-                </span>
-              }
-            />
-          </li>
-        ))}
+        {frames.map((publicacao, indice) => {
+          const rotulo = `${textos.formatos[publicacao.formato]} ${String(indice + 1).padStart(2, '0')}`
+          return (
+            <li
+              key={identificarPublicacao(publicacao)}
+              className="w-[38%] shrink-0 snap-start sm:w-[28%] md:w-auto"
+            >
+              <FramePublicacao
+                publicacao={publicacao}
+                titulo={`${projeto.titulo} · ${rotulo}`}
+                sizes="(min-width: 92rem) 15rem, (min-width: 48rem) 16vw, 38vw"
+                textos={textos.frame}
+                legenda={<span className="sr-only">{`${projeto.titulo}, ${rotulo}`}</span>}
+              />
+            </li>
+          )
+        })}
       </ul>
     </article>
   )

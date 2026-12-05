@@ -6,13 +6,16 @@ export interface ICreditoModel {
   nome: string
 }
 
-/** Publicação original de um trabalho (hoje, um post ou reel do Instagram). */
+/** Publicação de um trabalho: um post ou reel do Instagram e/ou o arquivo do vídeo. */
 export interface IPublicacaoModel {
-  url: string
+  /** Link do post original; ausente quando só há o arquivo do vídeo (ex.: perfil privado). */
+  url?: string
   formato: FormatoPublicacaoEnum
   thumbnail?: IImagemModel
-  /** Endereço do MP4 local, quando houver o arquivo do vídeo. */
+  /** Endereço do MP4 local, quando houver o arquivo do vídeo. Tem prioridade no preview. */
   video?: string
+  /** Endereço do embed do Instagram (página /embed/), usado no preview sem vídeo local. */
+  urlIncorporacao?: string
 }
 
 /**
@@ -24,6 +27,8 @@ export interface IProjetoModel {
   titulo: string
   /** Quem é o cliente, como informado por ele (ex.: "Advogada, professora e palestrante"). */
   descricao?: string
+  /** Usuário do perfil do cliente no Instagram, sem @. */
+  instagram?: string
   /** Data do trabalho (AAAA-MM-DD); a exibição formata por idioma. */
   data?: string
   resumo?: string

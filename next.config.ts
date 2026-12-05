@@ -11,6 +11,8 @@ const EH_PREVIEW_VERCEL = process.env.VERCEL_ENV === 'preview'
  */
 const ORIGENS_IMAGEM: string[] = []
 const ORIGENS_VIDEO = ['https://www.youtube-nocookie.com', 'https://player.vimeo.com']
+/** Embed oficial do Instagram (página /embed/), carregado só quando o visitante abre a prévia. */
+const ORIGENS_INCORPORACAO = ['https://www.instagram.com']
 const ORIGENS_FERRAMENTA_PREVIEW = EH_PREVIEW_VERCEL ? ['https://vercel.live'] : []
 
 const POLITICA_CONTEUDO = [
@@ -19,7 +21,7 @@ const POLITICA_CONTEUDO = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${ORIGENS_IMAGEM.join(' ')}`,
   "font-src 'self'",
-  `frame-src ${[...ORIGENS_VIDEO, ...ORIGENS_FERRAMENTA_PREVIEW].join(' ')}`,
+  `frame-src ${[...ORIGENS_VIDEO, ...ORIGENS_INCORPORACAO, ...ORIGENS_FERRAMENTA_PREVIEW].join(' ')}`,
   `connect-src 'self' ${ORIGENS_FERRAMENTA_PREVIEW.join(' ')}`,
   "media-src 'self'",
   "object-src 'none'",

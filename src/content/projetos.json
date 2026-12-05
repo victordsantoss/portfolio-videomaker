@@ -1,7 +1,11 @@
 [
   {
     "slug": "bayma-advocacia",
-    "titulo": "Bayma Advocacia",
+    "titulo": "Dr. Felipe Bayma",
+    "descricao": {
+      "pt": "Presidente da Bayma Advocacia e mentor de advogados",
+      "en": "President of Bayma Advocacia and mentor to lawyers"
+    },
     "data": "2026-11-20",
     "resumo": {
       "pt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.",
@@ -37,31 +41,21 @@
             "en": "Woman in a suit speaking to the camera, captioned Dr. Isadora França Neves"
           }
         }
-      },
-      {
-        "url": "https://www.instagram.com/p/DgTSp5YMhYE/",
-        "thumbnail": {
-          "url": "/trabalhos/bayma-advocacia/DgTSp5YMhYE.jpg",
-          "alt": {
-            "pt": "Homem de terno falando para a câmera, identificado como Dr. Felipe Bayma",
-            "en": "Man in a suit speaking to the camera, captioned Dr. Felipe Bayma"
-          }
-        }
       }
     ],
     "ehDestaque": true
   },
   {
     "slug": "isadora-franca",
-    "titulo": "Isadora França",
+    "titulo": "Dra. Isadora França Neves",
     "descricao": {
       "pt": "Advogada, professora e palestrante",
       "en": "Lawyer, professor and speaker"
     },
     "data": "2026-10-08",
     "resumo": {
-      "pt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      "pt": "Atua em Direito Administrativo e Direito Sancionador. É sócia do @francanevesadvogados e presidente da @oda.direitoadministrativo.",
+      "en": "Practices Administrative Law and Sanctioning Law. Partner at @francanevesadvogados and president of @oda.direitoadministrativo."
     },
     "publicacoes": [
       {
@@ -113,13 +107,57 @@
             "en": "Woman speaking into a microphone in an auditorium"
           }
         }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DgTSp5YMhYE/",
+        "thumbnail": {
+          "url": "/trabalhos/isadora-franca/DgTSp5YMhYE.jpg",
+          "alt": {
+            "pt": "Mulher de terno azul falando para a câmera, identificada como Dra. Isadora França Neves, presidente da ODA",
+            "en": "Woman in a blue suit speaking to the camera, captioned Dr. Isadora França Neves, president of ODA"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/Dagg0-GBEBD/",
+        "thumbnail": {
+          "url": "/trabalhos/isadora-franca/Dagg0-GBEBD.jpg",
+          "alt": {
+            "pt": "Duas mulheres posando com um certificado em um plenário",
+            "en": "Two women posing with a certificate in a plenary hall"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DcPlB-ZRMcK/",
+        "thumbnail": {
+          "url": "/trabalhos/isadora-franca/DcPlB-ZRMcK.jpg",
+          "alt": {
+            "pt": "Duas mulheres e um homem posando em um evento no CREA-DF",
+            "en": "Two women and a man posing at an event at CREA-DF"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DcrUfo9BFlO/",
+        "thumbnail": {
+          "url": "/trabalhos/isadora-franca/DcrUfo9BFlO.jpg",
+          "alt": {
+            "pt": "Mulher falando ao microfone diante de um telão",
+            "en": "Woman speaking into a microphone in front of a large screen"
+          }
+        }
       }
     ],
     "ehDestaque": true
   },
   {
     "slug": "janyana-bayma",
-    "titulo": "Janyana Bayma",
+    "titulo": "Janaína Moura Bayma",
+    "descricao": {
+      "pt": "Terapeuta e psicanalista, criadora do TRANSCENDI",
+      "en": "Therapist and psychoanalyst, creator of TRANSCENDI"
+    },
     "data": "2026-09-15",
     "resumo": {
       "pt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
@@ -151,7 +189,11 @@
   },
   {
     "slug": "ritmo-de-rua",
-    "titulo": "Ritmo De Rua",
+    "titulo": "Ritmo de Rua",
+    "descricao": {
+      "pt": "Corre de cria · comunidade de corrida de rua",
+      "en": "Corre de cria · street running community"
+    },
     "data": "2026-08-02",
     "resumo": {
       "pt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
@@ -195,8 +237,8 @@
     "slug": "oleg-gelo-saborizado",
     "titulo": "Oleg",
     "descricao": {
-      "pt": "Gelo saborizado",
-      "en": "Flavored ice"
+      "pt": "Gelo saborizado para drinks",
+      "en": "Flavored ice for drinks"
     },
     "data": "2026-07-19",
     "resumo": {
@@ -229,7 +271,11 @@
   },
   {
     "slug": "academia-worldgym",
-    "titulo": "Academia WorldGym",
+    "titulo": "Academia World Gym",
+    "descricao": {
+      "pt": "Musculação, lutas e fit dance",
+      "en": "Weight training, martial arts and fit dance"
+    },
     "data": "2026-10-31",
     "resumo": {
       "pt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.",
@@ -255,13 +301,27 @@
             "en": "Person in a Ghostface mask with the text “Helloween World Gym”"
           }
         }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZc5l07Ox-2/",
+        "thumbnail": {
+          "url": "/trabalhos/academia-worldgym/DZc5l07Ox-2.jpg",
+          "alt": {
+            "pt": "Pessoas dançando em uma aula, em um salão decorado com bandeirinhas",
+            "en": "People dancing in a class, in a hall decorated with bunting"
+          }
+        }
       }
     ],
     "ehDestaque": false
   },
   {
     "slug": "ragi-engenheiro",
-    "titulo": "Ragi Engenheiro",
+    "titulo": "Engenheiro Ragi",
+    "descricao": {
+      "pt": "Engenheiro civil especialista em FNDE, engenheiro e perito",
+      "en": "Civil engineer specialized in FNDE projects, engineer and expert witness"
+    },
     "data": "2026-06-12",
     "resumo": {
       "pt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis.",
@@ -287,8 +347,267 @@
             "en": "Man in a suit with a badge speaking to the camera outdoors"
           }
         }
+      },
+      {
+        "url": "https://www.instagram.com/p/Df-0TufMJcK/",
+        "thumbnail": {
+          "url": "/trabalhos/ragi-engenheiro/Df-0TufMJcK.jpg",
+          "alt": {
+            "pt": "Homem de terno com crachá, sentado, conversando em um evento",
+            "en": "Man in a suit with a badge, seated, talking at an event"
+          }
+        }
       }
     ],
     "ehDestaque": true
+  },
+  {
+    "slug": "associacao-juventude-desportiva",
+    "titulo": "Associação Juventude Desportiva",
+    "descricao": {
+      "pt": "Instituto de trabalho social através do esporte",
+      "en": "Institute for social work through sport"
+    },
+    "publicacoes": [
+      {
+        "url": "https://www.instagram.com/reel/DUtpxN2Em-E/",
+        "thumbnail": {
+          "url": "/trabalhos/associacao-juventude-desportiva/DUtpxN2Em-E.jpg",
+          "alt": {
+            "pt": "Coletes amarelo e azul, bola, cones e luvas de goleiro sobre uma mesa",
+            "en": "Yellow and blue training vests, a ball, cones and goalkeeper gloves on a table"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ69XpSkakV/",
+        "thumbnail": {
+          "url": "/trabalhos/associacao-juventude-desportiva/DQ69XpSkakV.jpg",
+          "alt": {
+            "pt": "Mulher entrevistando dois homens em uma quadra coberta",
+            "en": "Woman interviewing two men on an indoor court"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ132KiEXy6/",
+        "thumbnail": {
+          "url": "/trabalhos/associacao-juventude-desportiva/DQ132KiEXy6.jpg",
+          "alt": {
+            "pt": "Homem de camiseta preta sendo entrevistado em uma quadra",
+            "en": "Man in a black T-shirt being interviewed on a court"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ1i6OQEX3w/",
+        "thumbnail": {
+          "url": "/trabalhos/associacao-juventude-desportiva/DQ1i6OQEX3w.jpg",
+          "alt": {
+            "pt": "Homem e mulher apresentando o 3º Torneio de Vôlei do Distrito Federal em uma quadra",
+            "en": "A man and a woman presenting the 3rd Volleyball Tournament of the Federal District on a court"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ1fnjwka02/",
+        "thumbnail": {
+          "url": "/trabalhos/associacao-juventude-desportiva/DQ1fnjwka02.jpg",
+          "alt": {
+            "pt": "Mulher e homem diante do painel da 3ª edição do Torneio de Vôlei no Distrito Federal",
+            "en": "A woman and a man in front of the banner of the 3rd Volleyball Tournament in the Federal District"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ0WQxBEvVu/",
+        "thumbnail": {
+          "url": "/trabalhos/associacao-juventude-desportiva/DQ0WQxBEvVu.jpg",
+          "alt": {
+            "pt": "Atletas com medalhas reunidos diante do painel do 3º Torneio de Vôlei",
+            "en": "Athletes with medals gathered in front of the 3rd Volleyball Tournament banner"
+          }
+        }
+      }
+    ],
+    "ehDestaque": false
+  },
+  {
+    "slug": "lidera-engenharia",
+    "titulo": "Lidera Engenharia",
+    "descricao": {
+      "pt": "Inspeção predial: laudos, perícias e vistorias",
+      "en": "Building inspection: reports, expert assessments and surveys"
+    },
+    "publicacoes": [
+      {
+        "url": "https://www.instagram.com/p/DUjFXLrEbfW/",
+        "thumbnail": {
+          "url": "/trabalhos/lidera-engenharia/DUjFXLrEbfW.jpg",
+          "alt": {
+            "pt": "Homem com capacete na mão conversando com outro em uma portaria, com o texto “A inspeção predial não é só uma exigência técnica”",
+            "en": "Man holding a hard hat talking to another at a building entrance, with the text “A inspeção predial não é só uma exigência técnica”"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DctCatxu1ep/",
+        "thumbnail": {
+          "url": "/trabalhos/lidera-engenharia/DctCatxu1ep.jpg",
+          "alt": {
+            "pt": "Homem de terno sorrindo diante de um painel do CREA/DF",
+            "en": "Man in a suit smiling in front of a CREA/DF banner"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DcrUhztBjBw/",
+        "thumbnail": {
+          "url": "/trabalhos/lidera-engenharia/DcrUhztBjBw.jpg",
+          "alt": {
+            "pt": "Vista aérea de prédios entre árvores, com o logotipo da Lidera Engenharia",
+            "en": "Aerial view of buildings among trees, with the Lidera Engenharia logo"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DcRKi61R2ZJ/",
+        "thumbnail": {
+          "url": "/trabalhos/lidera-engenharia/DcRKi61R2ZJ.jpg",
+          "alt": {
+            "pt": "Dois homens de terno e uma mulher posando em um palco do CREA",
+            "en": "Two men in suits and a woman posing on a CREA stage"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DUYPMxVDnBA/",
+        "thumbnail": {
+          "url": "/trabalhos/lidera-engenharia/DUYPMxVDnBA.jpg",
+          "alt": {
+            "pt": "Homem de capacete apontando para uma parede durante uma vistoria",
+            "en": "Man in a hard hat pointing at a wall during an inspection"
+          }
+        }
+      }
+    ],
+    "ehDestaque": false
+  },
+  {
+    "slug": "ijmelc",
+    "titulo": "Instituto Jardins Mangueiral (IJMELC)",
+    "descricao": {
+      "pt": "Esporte, lazer e cultura",
+      "en": "Sport, leisure and culture"
+    },
+    "instagram": "institutojardinsmangueiral",
+    "resumo": {
+      "pt": "Entidade civil de direito privado, sem fins lucrativos, de duração indeterminada, de caráter desportivo, social, cultural, recreativo e educativo.",
+      "en": "A private, non-profit civil organization of indefinite duration, with sporting, social, cultural, recreational and educational purposes."
+    },
+    "publicacoes": [
+      {
+        "video": "/trabalhos/ijmelc/video-01.mp4",
+        "thumbnail": {
+          "url": "/trabalhos/ijmelc/video-01.jpg",
+          "alt": {
+            "pt": "Árbitros e jogadores com a faixa “Campeonato Amador de Santa Maria 2025”, com a marca do Instituto Jardins Mangueiral",
+            "en": "Referees and players holding the banner “Campeonato Amador de Santa Maria 2025”, with the Instituto Jardins Mangueiral logo"
+          }
+        }
+      },
+      {
+        "video": "/trabalhos/ijmelc/video-02.mp4",
+        "thumbnail": {
+          "url": "/trabalhos/ijmelc/video-02.jpg",
+          "alt": {
+            "pt": "Vista aérea de jogadores comemorando em um campo de futebol à noite",
+            "en": "Aerial view of players celebrating on a football pitch at night"
+          }
+        }
+      },
+      {
+        "video": "/trabalhos/ijmelc/video-03.mp4",
+        "thumbnail": {
+          "url": "/trabalhos/ijmelc/video-03.jpg",
+          "alt": {
+            "pt": "Vista aérea de um campo de futebol society ao lado de uma pista de atletismo",
+            "en": "Aerial view of a small-sided football pitch next to a running track"
+          }
+        }
+      }
+    ],
+    "ehDestaque": false
+  },
+  {
+    "slug": "alex-themoteo",
+    "titulo": "Alex Themoteo",
+    "descricao": {
+      "pt": "Estratégias de crédito",
+      "en": "Credit strategies"
+    },
+    "publicacoes": [
+      {
+        "url": "https://www.instagram.com/p/De2dkAYynhE/",
+        "thumbnail": {
+          "url": "/trabalhos/alex-themoteo/De2dkAYynhE.jpg",
+          "alt": {
+            "pt": "Homem sentado à mesa diante de um notebook, com o texto “Consórcio x Financiamento”",
+            "en": "Man seated at a desk with a laptop, with the text “Consórcio x Financiamento”"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DeIIagUu7N3/",
+        "thumbnail": {
+          "url": "/trabalhos/alex-themoteo/DeIIagUu7N3.jpg",
+          "alt": {
+            "pt": "Homem de camisa branca ao notebook, com o texto “O que é consórcio?”",
+            "en": "Man in a white shirt at a laptop, with the text “O que é consórcio?”"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DfF7p4Npln4/",
+        "thumbnail": {
+          "url": "/trabalhos/alex-themoteo/DfF7p4Npln4.jpg",
+          "alt": {
+            "pt": "Homem de camiseta preta ao notebook, com o texto “Consórcio demora?”",
+            "en": "Man in a black T-shirt at a laptop, with the text “Consórcio demora?”"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DeP1MkwO_cZ/",
+        "thumbnail": {
+          "url": "/trabalhos/alex-themoteo/DeP1MkwO_cZ.jpg",
+          "alt": {
+            "pt": "Homem de terno azul, com o texto “Consórcio serve apenas para comprar carro?”",
+            "en": "Man in a blue suit, with the text “Consórcio serve apenas para comprar carro?”"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DefRcuFsZ3o/",
+        "thumbnail": {
+          "url": "/trabalhos/alex-themoteo/DefRcuFsZ3o.jpg",
+          "alt": {
+            "pt": "Homem de camisa branca sorrindo, sentado à mesa diante de um quadro de leões",
+            "en": "Man in a white shirt smiling, seated at a desk in front of a lion painting"
+          }
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DeAXLWPhEFv/",
+        "thumbnail": {
+          "url": "/trabalhos/alex-themoteo/DeAXLWPhEFv.jpg",
+          "alt": {
+            "pt": "Homem de camisa branca sorrindo, com o texto “Mais um mês começou!”",
+            "en": "Man in a white shirt smiling, with the text “Mais um mês começou!”"
+          }
+        }
+      }
+    ],
+    "ehDestaque": false
   }
 ]

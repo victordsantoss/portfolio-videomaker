@@ -27,6 +27,7 @@ export function SecaoSobre({ nome, especialidade, sobre, titulo }: Readonly<IPro
         <Quadro
           imagem={sobre.foto}
           sizes="(min-width: 48rem) 36vw, 100vw"
+          // Foto recortada do tronco para cima (752×940), na mesma proporção 4:5 do quadro.
           className="aspect-[4/5] md:col-span-5 lg:col-span-4"
         />
       ) : (

@@ -46,14 +46,15 @@ src/app/[locale]/[...resto]            qualquer caminho desconhecido → not-fou
 src/app/sitemap.ts, robots.ts, icon.svg
 src/content/perfil.json                nome, hero (frames), sobre, serviços, processo, clientes, depoimentos, contatos
 src/content/projetos.json              trabalhos = clientes com publicações do Instagram, na ordem de exibição
-public/trabalhos/<slug>/               thumbnails locais das publicações (pasta liberada em PASTAS_PUBLICAS)
+public/trabalhos/<slug>/               thumbnails locais e MP4 próprios (ex.: ijmelc/video-01.mp4); pasta em PASTAS_PUBLICAS
+material-bruto/                        originais pesados (vídeos 4K, foto), fora do git
 public/destaques/                      vídeos MP4 do hero (pasta já liberada em PASTAS_PUBLICAS)
 src/api/resources/{perfil,projeto}     dto (schema Zod), mapper (dto → model no idioma), server/*.service.ts
 src/common/i18n/                       idiomas, dicionários de UI (pt/en), utils de idioma
 src/common/components/                 layout (SiteLayout, CabecalhoSite, MenuMobile, RodapeSite), Secao, Quadro, estados
 src/infrastructure/                    env (URL_SITE), cookies, tema (script anti-flash), logger
 src/modules/inicio                     página inicial e suas seções
-src/modules/projeto                    detalhe do trabalho, LinhaTrabalho, CartaoProjeto, ProjetoPaginas
+src/modules/projeto                    detalhe do trabalho, LinhaTrabalho, FramePublicacao + PreviewPublicacao (modal), ProjetoPaginas
 src/modules/preferencias               AlternadorTema, SeletorIdioma, SincronizadorTema
 e2e/portfolio.spec.ts                  navegação, contato, 404, publicações, idioma, tema, menu mobile
 ```
@@ -72,8 +73,10 @@ módulo, importe só pelo `index.ts` dele.
   `SincronizadorTema` reaplica o tema quando a troca de idioma recria o layout raiz.
 - **Conteúdo:** os services validam o JSON com Zod. Erro de conteúdo quebra o build com o campo exato.
 - **Mídia:** as thumbnails são arquivos locais em `public/trabalhos`. Imagens externas precisam estar em
-  `ORIGENS_IMAGEM` e vídeos em `ORIGENS_VIDEO` no `next.config.ts` (CSP + `images.remotePatterns`). As publicações
-  são links externos para o Instagram (sem embed). O player de vídeo, se um trabalho tiver `video`, só carrega o
+  `ORIGENS_IMAGEM` e vídeos em `ORIGENS_VIDEO` no `next.config.ts` (CSP + `images.remotePatterns`). Cada frame de
+  publicação abre uma prévia em modal: MP4 local (`video`) se houver, senão o embed `/embed/` do Instagram (só no
+  clique), sempre com "Abrir no Instagram". Publicação sem post (perfil privado) usa só `video`. Vídeos novos:
+  comprima com ffmpeg antes (ver `docs/decisoes.md`); o GitHub recusa arquivos acima de 100 MB. O player de vídeo, se um trabalho tiver `video`, só carrega o
   iframe no clique (YouTube sem cookies ou Vimeo `dnt`).
 - **Dev local:** a porta 3000 pode estar ocupada (Docker); use `pnpm dev --port 3001`.
 - **Tudo estático:** home e projetos são gerados no build nos dois idiomas.
@@ -94,11 +97,13 @@ módulo, importe só pelo `index.ts` dele.
 
 ## Estado atual e próximos passos
 
-Pronto: home, detalhe de cada cliente, tema claro/escuro, pt/en, SEO, 404, testes, com o conteúdo do Matheus.
+Pronto: home, detalhe de cada cliente (11), prévia de vídeos em modal, foto do Sobre, tema claro/escuro, pt/en, SEO,
+404, testes, com o conteúdo do Matheus.
 Detalhes e motivos em `docs/decisoes.md` (seção "Trabalhos = clientes com publicações do Instagram").
 
-**Provisório:** `resumo` (lorem ipsum) e `data` de cada trabalho em `projetos.json` são fictícios.
-Ainda faltam do Matheus: resumos e datas reais, e-mail profissional, MP4 do destaque do hero, foto do Sobre (hoje uma silhueta provisória), logo,
+**Provisório:** nos 7 primeiros trabalhos de `projetos.json`, `resumo` (lorem ipsum, exceto Isadora) e `data` são
+fictícios; os 4 novos (Associação Juventude Desportiva, Lidera, IJMELC, Alex Themoteo) não têm data nem resumo inventados.
+Ainda faltam do Matheus: resumos e datas reais, e-mail profissional, MP4 do destaque do hero, logo,
 ano/resumo/créditos dos trabalhos. Seção de clientes/depoimentos fica oculta até haver conteúdo real. "Como funciona" está
 visível com o texto do modelo original: confirmar as etapas com o Matheus. Nunca invente clientes, depoimentos, métricas ou detalhes dos trabalhos.
 
