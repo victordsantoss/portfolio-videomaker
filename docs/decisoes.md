@@ -100,9 +100,13 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
   voltou a pedido do Victor, com o texto do modelo original. **Confirmar com o Matheus** os compromissos que ela cita
   (por exemplo, "duas rodadas de ajustes" e "equipe enxuta"). Com a lista vazia, a seção some.
 
-- **Resumos e datas dos trabalhos são fictícios** (lorem ipsum em `resumo` e datas inventadas em `data`, em
-  `src/content/projetos.json`), pedidos pelo Victor só para compor o layout. Substituir pelos dados reais do Matheus.
-  Enquanto isso, o lorem ipsum também aparece na descrição para SEO de cada página de trabalho.
+- **Resumos dos trabalhos escritos a partir das imagens:** o Matheus não mandou descrições, então o `resumo` de cada
+  trabalho em `src/content/projetos.json` descreve só o que aparece nas thumbnails e nos frames dos vídeos (tipo de
+  peça, evento, cenário), sem resultados, números ou contexto suposto. O Instagram não mostra mais a legenda no embed
+  público, por isso ela não pôde ser usada. A exceção é a Dra. Isadora, cujo resumo veio dela (áreas e vínculos).
+  **Confirmar os textos com o Matheus.**
+- **Datas são fictícias** nos 7 primeiros trabalhos (`data` em `projetos.json`), pedidas pelo Victor só para compor o
+  layout; os 4 trabalhos novos não têm data. Substituir pelas datas reais.
 
 A foto do Sobre já é real: `public/sobre/matheus.jpg` é um recorte do tronco para cima (752×940, 4:5) do original
 em `material-bruto/matheus.png`. O nome, o Sobre, os serviços, os trabalhos e o contato já são do Matheus dos Santos Lucas. Ainda faltam:

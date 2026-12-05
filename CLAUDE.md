@@ -101,9 +101,9 @@ Pronto: home, detalhe de cada cliente (11), prévia de vídeos em modal, foto do
 404, testes, com o conteúdo do Matheus.
 Detalhes e motivos em `docs/decisoes.md` (seção "Trabalhos = clientes com publicações do Instagram").
 
-**Provisório:** nos 7 primeiros trabalhos de `projetos.json`, `resumo` (lorem ipsum, exceto Isadora) e `data` são
-fictícios; os 4 novos (Associação Juventude Desportiva, Lidera, IJMELC, Alex Themoteo) não têm data nem resumo inventados.
-Ainda faltam do Matheus: resumos e datas reais, e-mail profissional, MP4 do destaque do hero, logo,
+**Provisório:** os `resumo` de `projetos.json` foram escritos a partir das imagens (exceto Isadora) e precisam do
+aval do Matheus; as `data` dos 7 primeiros trabalhos são fictícias (os 4 novos não têm data).
+Ainda faltam do Matheus: confirmação dos resumos, datas reais, e-mail profissional, MP4 do destaque do hero, logo,
 ano/resumo/créditos dos trabalhos. Seção de clientes/depoimentos fica oculta até haver conteúdo real. "Como funciona" está
 visível com o texto do modelo original: confirmar as etapas com o Matheus. Nunca invente clientes, depoimentos, métricas ou detalhes dos trabalhos.
 
