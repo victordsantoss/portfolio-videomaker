@@ -194,75 +194,27 @@
   "clientes": [],
   "depoimentos": [
     {
-      "ehExemplo": true,
-      "autor": "Mariana Albuquerque",
-      "foto": {
-        "url": "/depoimentos/exemplo-mariana.jpg",
-        "alt": {
-          "pt": "Rosto de pessoa gerado por IA, usado como exemplo",
-          "en": "AI-generated face used as an example"
-        }
-      },
-      "funcao": {
-        "pt": "Organizadora de eventos",
-        "en": "Event organizer"
-      },
-      "projeto": {
-        "pt": "Cobertura de congresso",
-        "en": "Conference coverage"
-      },
+      "autor": "Lucas Martins",
       "nota": 5,
       "texto": {
-        "pt": "Ele chegou antes de todo mundo, entendeu o roteiro do evento e entregou os cortes das palestras no dia seguinte. Pareceu fácil, e não era.",
-        "en": "He arrived before everyone else, understood the event schedule and delivered the talk edits the next day. It looked easy, and it wasn't."
+        "pt": "O resultado ficou incrível! Desde o primeiro contato, todo o processo foi muito profissional. Conseguiu traduzir exatamente a essência da nossa marca em um vídeo que superou nossas expectativas.",
+        "en": "The result was amazing! From the first contact, the whole process was very professional. He captured exactly the essence of our brand in a video that exceeded our expectations."
       }
     },
     {
-      "ehExemplo": true,
-      "autor": "Rafael Torres",
-      "foto": {
-        "url": "/depoimentos/exemplo-rafael.jpg",
-        "alt": {
-          "pt": "Rosto de pessoa gerado por IA, usado como exemplo",
-          "en": "AI-generated face used as an example"
-        }
-      },
-      "funcao": {
-        "pt": "Sócio de escritório",
-        "en": "Law firm partner"
-      },
-      "projeto": {
-        "pt": "Vídeos institucionais",
-        "en": "Corporate videos"
-      },
+      "autor": "Mariana Costa",
       "nota": 5,
       "texto": {
-        "pt": "Eu não gosto de câmera, e mesmo assim os vídeos saíram naturais. A direção foi tranquila e o resultado fala exatamente como a gente fala.",
-        "en": "I don't like being on camera, and the videos still came out natural. The direction was calm and the result sounds exactly like us."
+        "pt": "Foi incrível ver cada detalhe do evento registrado com tanto cuidado. O olhar criativo e a sensibilidade para capturar os momentos fizeram toda a diferença no resultado final.",
+        "en": "It was amazing to see every detail of the event captured with so much care. His creative eye and sensitivity for capturing the moments made all the difference in the final result."
       }
     },
     {
-      "ehExemplo": true,
-      "autor": "Camila Ribeiro",
-      "foto": {
-        "url": "/depoimentos/exemplo-camila.jpg",
-        "alt": {
-          "pt": "Rosto de pessoa gerado por IA, usado como exemplo",
-          "en": "AI-generated face used as an example"
-        }
-      },
-      "funcao": {
-        "pt": "Fundadora de marca",
-        "en": "Brand founder"
-      },
-      "projeto": {
-        "pt": "Reels de lançamento",
-        "en": "Launch reels"
-      },
+      "autor": "Beatriz Almeida",
       "nota": 5,
       "texto": {
-        "pt": "Planejamento claro, gravação rápida e reels que funcionaram no primeiro mês. Já estamos combinando a próxima campanha.",
-        "en": "Clear planning, a quick shoot and reels that worked in the first month. We're already planning the next campaign."
+        "pt": "Além da qualidade impecável dos vídeos, gostei muito da experiência durante todo o processo. Soube entender nossa proposta e transformá-la em conteúdos autênticos, criativos e alinhados à nossa identidade.",
+        "en": "Beyond the flawless quality of the videos, I really enjoyed the experience throughout the whole process. He understood our proposal and turned it into authentic, creative content aligned with our identity."
       }
     }
   ],

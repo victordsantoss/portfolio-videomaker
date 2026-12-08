@@ -141,10 +141,13 @@ test.describe('navegação', () => {
     await expect(page.getByText('Os vídeos tocam aqui mesmo, com som e controles.')).toBeVisible()
   })
 
-  test('depoimentos de exemplo nunca aparecem no build de produção', async ({ page }) => {
+  test('mostra os depoimentos reais no build de produção', async ({ page }) => {
     await page.goto('/pt')
-    await expect(page.locator('#depoimentos')).toHaveCount(0)
-    await expect(page.getByText('Mariana Albuquerque')).toHaveCount(0)
+    const secao = page.locator('#depoimentos')
+    await expect(secao).toHaveCount(1)
+    await expect(secao.getByText('Lucas Martins')).toBeVisible()
+    await expect(secao.getByText('Mariana Costa')).toBeVisible()
+    await expect(secao.getByText('Beatriz Almeida')).toBeVisible()
   })
 
   test('mostra a página não encontrada no idioma certo', async ({ page }) => {

@@ -124,13 +124,14 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
 
 - A seção fica abaixo de Serviços (`secao-depoimentos.component.tsx`) e mostra as estrelas (1 a 5), a fala e, embaixo,
   a foto (ou as iniciais), o nome, a função e o projeto (com link quando houver `slugProjeto`).
-- **Ainda não há depoimentos reais.** O Victor pediu mocks para desenhar a seção. Eles estão em `perfil.json` com
-  `ehExemplo: true`, usam nomes e projetos **fictícios** (nenhum cliente real) e fotos de rostos **gerados por IA**
-  (thispersondoesnotexist.com, pessoas que não existem), em `public/depoimentos/exemplo-*.jpg` (192×192). `filtrarExemplos` (`api/_core/conteudo.util.ts`),
-  com `envServidor.EXIBIR_EXEMPLOS` (só `NODE_ENV=development`), garante que eles **aparecem só em `pnpm dev`**. No
-  build de produção a seção some, e um teste e2e confere isso. Um depoimento inventado no ar seria uma avaliação falsa.
-- Para publicar: troque os mocks pelos depoimentos reais, sem `ehExemplo`, com a foto em `public/depoimentos/` (a
-  pasta já está em `PASTAS_PUBLICAS`), e apague as fotos `exemplo-*`.
+- Os depoimentos são **reais**, enviados pelo Victor em 07/12/2026: Lucas Martins, Mariana Costa e Beatriz Almeida,
+  todos com 5 estrelas. Vieram só nome e texto: sem foto (aparecem as iniciais), função ou projeto. A versão em inglês
+  é tradução nossa. Os mocks de antes (nomes fictícios e rostos gerados por IA) saíram, com as fotos `exemplo-*`.
+- O mecanismo de exemplo continua: `ehExemplo: true` + `filtrarExemplos` (`api/_core/conteudo.util.ts`), com
+  `envServidor.EXIBIR_EXEMPLOS` (`pnpm dev` e prévias da Vercel), mostra um mock só fora de produção. Nunca marque um
+  depoimento real assim, nem use nome de cliente real num exemplo. Um depoimento inventado no ar seria avaliação falsa.
+- Foto, função ou projeto (`slugProjeto` vira link) entram quando o Matheus mandar, com autorização; fotos em
+  `public/depoimentos/` (já em `PASTAS_PUBLICAS`).
 
 ## Conteúdo provisório
 
@@ -151,7 +152,7 @@ em `material-bruto/matheus.png`. O nome, o Sobre, os serviços, os trabalhos e o
 
 - E-mail profissional (o campo `contatos.email` é opcional e o canal some sem ele).
 - Frame ou vídeo horizontal para o hero, logo.
-- Depoimentos reais (texto, nome, projeto, nota e foto, com autorização) para substituir os exemplos.
+- Foto, função e projeto de quem deu cada depoimento (opcionais).
 - Ano, resumo e créditos de cada trabalho, se ele quiser exibir.
 - Ao adicionar mídia de outro domínio, inclua a origem em `ORIGENS_IMAGEM` / `ORIGENS_VIDEO` no `next.config.ts`
   (CSP e `images.remotePatterns`).

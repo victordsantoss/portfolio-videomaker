@@ -97,8 +97,8 @@ módulo, importe só pelo `index.ts` dele.
   1º frame pode tocar vídeo. Ver `docs/decisoes.md`.
 - Ordem da home: Hero → Trabalhos → Sobre → Serviços → Depoimentos → Como funciona → Contato.
 - Detalhe: coluna fixa (resumo, ficha, "Onde assistir") + frames em grade escalonada de 2 ou 3 colunas.
-- Depoimentos: os de `perfil.json` com `ehExemplo: true` são fictícios e só aparecem em `pnpm dev`. Nunca publique
-  depoimento inventado nem atribua exemplo a cliente real.
+- Depoimentos: 3 reais em `perfil.json` (sem foto, função ou projeto ainda). Um com `ehExemplo: true` seria fictício e
+  só apareceria em `pnpm dev` e nas prévias. Nunca publique depoimento inventado nem atribua exemplo a cliente real.
 
 ## Estado atual e próximos passos
 
@@ -109,7 +109,7 @@ Detalhes e motivos em `docs/decisoes.md` (seção "Trabalhos = clientes com publ
 **Provisório:** os trabalhos estão sem `resumo` até o Matheus mandar os textos (os antigos, escritos a partir das
 imagens, saíram); as `data` dos 7 primeiros trabalhos são fictícias (os 4 novos não têm data).
 Ainda faltam do Matheus: resumos dos trabalhos, datas reais, e-mail profissional, MP4 do destaque do hero, logo,
-ano/créditos dos trabalhos. Seção de clientes fica oculta até haver conteúdo real; a de depoimentos só mostra exemplos em dev. "Como funciona" está
+ano/créditos dos trabalhos. Seção de clientes fica oculta até haver conteúdo real; depoimentos já são reais. "Como funciona" está
 visível com o texto do modelo original: confirmar as etapas com o Matheus. Nunca invente clientes, depoimentos, métricas ou detalhes dos trabalhos.
 
 Pendências possíveis (confirme antes):
