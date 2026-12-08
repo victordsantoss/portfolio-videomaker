@@ -1,4 +1,4 @@
-import type { FormatoPublicacaoEnum } from '../enums/projeto.enum'
+import type { FormatoPublicacaoEnum, OrigemPublicacaoEnum } from '../enums/projeto.enum'
 
 /** Textos de interface de um idioma. Conteúdo editorial (projetos, bio) fica em src/content. */
 export interface IDicionario {
@@ -26,7 +26,6 @@ export interface IDicionario {
     verTrabalhos: string
     faleComigo: string
     trabalhos: string
-    trabalhosDescricao: string
     /** Ex.: "Ver mais trabalhos (4)". */
     verMaisTrabalhos: (quantidade: number) => string
     verMenosTrabalhos: string
@@ -36,6 +35,10 @@ export interface IDicionario {
     processo: string
     processoDescricao: string
     clientes: string
+    /** Título da seção de depoimentos. */
+    depoimentos: string
+    /** Nome acessível das estrelas (ex.: "Nota 5 de 5"). */
+    notaDepoimento: (nota: number) => string
     contatoTitulo: string
     contatoDescricao: string
   }
@@ -78,6 +81,17 @@ export interface IDicionario {
     outrosProjetos: string
     anterior: string
     proximo: string
+    /** Posição do trabalho na série, para leitores de tela (ex.: "Trabalho 2 de 11"). */
+    posicao: (atual: number, total: number) => string
+    /** Bloco que leva ao detalhe quando a linha não mostra todas as publicações (ex.: "+6"). */
+    maisPublicacoes: (quantidade: number) => string
+    /** Nome acessível desse bloco (ex.: "Isadora: ver as 9 publicações"). */
+    verTodasPublicacoes: (titulo: string, total: number) => string
+    ondeAssistir: string
+    /** Nota sobre onde as publicações tocam, conforme a origem. */
+    ondeAssistirTexto: Record<OrigemPublicacaoEnum, string>
+    /** Rótulo curto da origem de cada frame (ex.: "Instagram", "No site"). */
+    origemFrame: Record<Exclude<OrigemPublicacaoEnum, OrigemPublicacaoEnum.MISTA>, string>
   }
   formatosPublicacao: Record<FormatoPublicacaoEnum, string>
   /** Preview de uma publicação em modal (vídeo local ou embed do Instagram). */

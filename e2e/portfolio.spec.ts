@@ -5,7 +5,7 @@ test.describe('navegação', () => {
     await page.goto('/')
     await expect(page).toHaveURL(/\/pt$/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Vídeos profissionais')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Produção audiovisual')
   })
 
   test('a página inicial mostra trabalhos, sobre, serviços e contato', async ({ page }) => {
@@ -121,6 +121,32 @@ test.describe('navegação', () => {
     expect(resposta.status()).toBeLessThan(300)
   })
 
+  test('linha com mais de 4 publicações mostra 3 frames e o bloco "+N"', async ({ page }) => {
+    await page.goto('/pt')
+    const linha = page.locator('#trabalhos article').nth(1)
+    await expect(linha.getByRole('button', { name: /Ver prévia/ })).toHaveCount(3)
+    const mais = linha.getByRole('link', {
+      name: 'Dra. Isadora França Neves: ver as 9 publicações',
+    })
+    await expect(mais).toContainText('+6')
+    await expect(mais).toHaveAttribute('href', '/pt/projetos/isadora-franca')
+  })
+
+  test('o detalhe mostra a posição na série e onde assistir', async ({ page }) => {
+    await page.goto('/pt/projetos/isadora-franca')
+    await expect(page.getByText('Trabalho 2 de 11')).toBeAttached()
+    await expect(page.getByRole('heading', { name: 'Onde assistir' })).toBeVisible()
+    await expect(page.getByText(/original fica no Instagram/)).toBeVisible()
+    await page.goto('/pt/projetos/ijmelc')
+    await expect(page.getByText('Os vídeos tocam aqui mesmo, com som e controles.')).toBeVisible()
+  })
+
+  test('depoimentos de exemplo nunca aparecem no build de produção', async ({ page }) => {
+    await page.goto('/pt')
+    await expect(page.locator('#depoimentos')).toHaveCount(0)
+    await expect(page.getByText('Mariana Albuquerque')).toHaveCount(0)
+  })
+
   test('mostra a página não encontrada no idioma certo', async ({ page }) => {
     const resposta = await page.goto('/en/nada-aqui')
     expect(resposta?.status()).toBe(404)
@@ -148,6 +174,18 @@ test.describe('hero', () => {
     await expect(orcamento).toHaveAttribute('href', /^https:\/\/wa\.me\/5561993774395\?text=/)
     await expect(orcamento).toHaveAttribute('target', '_blank')
     await expect(hero.getByRole('list').getByRole('link')).toHaveCount(11)
+  })
+
+  test('o tríptico mostra os três destaques do perfil, cada um levando ao trabalho', async ({
+    page,
+  }) => {
+    await page.goto('/pt')
+    const hero = page.locator('section[aria-labelledby="hero-titulo"]')
+    await expect(hero.getByRole('link', { name: /Ver trabalho: / })).toHaveCount(3)
+    await expect(hero.getByRole('link', { name: /Ver trabalho: Ritmo de Rua/ })).toHaveAttribute(
+      'href',
+      '/pt/projetos/ritmo-de-rua',
+    )
   })
 })
 

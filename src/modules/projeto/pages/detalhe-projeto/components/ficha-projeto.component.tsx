@@ -1,23 +1,20 @@
-interface IItemFicha {
-  rotulo: string
-  valor: string
-  /** Link externo do valor (ex.: perfil no Instagram). */
-  href?: string
-  textoNovaAba?: string
-}
+import type { IItemFichaModel } from '../../../domain/ficha-projeto.model'
 
 interface IProps {
-  itens: IItemFicha[]
+  itens: IItemFichaModel[]
 }
 
-/** Ficha técnica curta logo abaixo do título, como os créditos de abertura de um filme. */
+/** Ficha técnica do trabalho, um item por linha, como numa claquete. */
 export function FichaProjeto({ itens }: Readonly<IProps>) {
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-border border-t pt-6 md:grid-cols-4">
+    <dl className="border-border border-b">
       {itens.map((item) => (
-        <div key={item.rotulo}>
+        <div
+          key={item.rotulo}
+          className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-border border-t py-3"
+        >
           <dt className="text-muted-foreground text-sm">{item.rotulo}</dt>
-          <dd className="numeros-tabulares mt-1">
+          <dd className="numeros-tabulares">
             {item.href ? (
               <a
                 href={item.href}

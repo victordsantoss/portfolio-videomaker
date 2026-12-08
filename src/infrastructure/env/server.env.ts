@@ -5,11 +5,17 @@ import { z } from 'zod'
 const esquemaEnvServidor = z.object({
   /** URL pública do site. Na Vercel, cai para o domínio de produção do projeto. */
   URL_SITE: z.url().default('http://localhost:3000'),
+  /**
+   * Conteúdo de exemplo (ex.: depoimentos com `ehExemplo`) só aparece em `pnpm dev`. O build de
+   * produção nunca o publica.
+   */
+  EXIBIR_EXEMPLOS: z.boolean(),
 })
 
 /** Variáveis de ambiente do servidor, validadas na subida. Leia sempre por aqui. */
 export const envServidor = esquemaEnvServidor.parse({
   URL_SITE: process.env.URL_SITE ?? urlProducaoVercel(),
+  EXIBIR_EXEMPLOS: process.env.NODE_ENV === 'development',
 })
 
 /** Domínio de produção que a Vercel injeta no build e no runtime. */

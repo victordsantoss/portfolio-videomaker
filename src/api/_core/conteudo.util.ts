@@ -51,3 +51,11 @@ export function validarConteudo<TSchema extends z.ZodType>(
   if (resultado.success) return resultado.data
   throw new Error(`Conteúdo inválido em ${origem}:\n${z.prettifyError(resultado.error)}`)
 }
+
+/** Tira o conteúdo de exemplo (`ehExemplo`), a não ser que o ambiente peça para exibi-lo (só `pnpm dev`). */
+export function filtrarExemplos<TItem extends { ehExemplo: boolean }>(
+  itens: TItem[],
+  exibirExemplos: boolean,
+): TItem[] {
+  return exibirExemplos ? itens : itens.filter((item) => !item.ehExemplo)
+}

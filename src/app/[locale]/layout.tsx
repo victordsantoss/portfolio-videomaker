@@ -63,8 +63,8 @@ export default async function LayoutIdioma({ children, params }: LayoutProps<'/[
   const textos = obterDicionario(locale)
   const perfil = await perfilService.buscar(locale)
   const itensNavegacao = [
-    { href: Rotas.secao(locale, Ancoras.SOBRE), rotulo: textos.navegacao.sobre },
     { href: Rotas.secao(locale, Ancoras.TRABALHOS), rotulo: textos.navegacao.trabalhos },
+    { href: Rotas.secao(locale, Ancoras.SOBRE), rotulo: textos.navegacao.sobre },
     { href: Rotas.secao(locale, Ancoras.SERVICOS), rotulo: textos.navegacao.servicos },
     { href: Rotas.secao(locale, Ancoras.CONTATO), rotulo: textos.navegacao.contato },
   ]

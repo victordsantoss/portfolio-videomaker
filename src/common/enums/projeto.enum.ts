@@ -13,3 +13,13 @@ export enum PlataformaVideoEnum {
   YOUTUBE = 'youtube',
   VIMEO = 'vimeo',
 }
+
+/**
+ * Onde as publicações de um trabalho são reproduzidas: no Instagram (prévia em modal com link
+ * para o original), aqui no site (MP4 local) ou nos dois.
+ */
+export enum OrigemPublicacaoEnum {
+  INSTAGRAM = 'INSTAGRAM',
+  SITE = 'SITE',
+  MISTA = 'MISTA',
+}

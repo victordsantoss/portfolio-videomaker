@@ -1,4 +1,4 @@
-import { FormatoPublicacaoEnum } from '../../enums/projeto.enum'
+import { FormatoPublicacaoEnum, OrigemPublicacaoEnum } from '../../enums/projeto.enum'
 import type { IDicionario } from '../dicionario.type'
 
 export const DICIONARIO_PT: IDicionario = {
@@ -27,7 +27,6 @@ export const DICIONARIO_PT: IDicionario = {
     verTrabalhos: 'Ver trabalhos',
     faleComigo: 'Fale comigo',
     trabalhos: 'Trabalhos',
-    trabalhosDescricao: 'Publicações produzidas para clientes e marcas, organizadas por projeto.',
     verMaisTrabalhos: (quantidade) => `Ver mais trabalhos (${quantidade})`,
     verMenosTrabalhos: 'Ver menos',
     verProjeto: 'Ver trabalho',
@@ -37,6 +36,8 @@ export const DICIONARIO_PT: IDicionario = {
     processoDescricao:
       'Do primeiro contato à entrega, cada etapa tem prazo e responsável definidos.',
     clientes: 'Com quem já trabalhei',
+    depoimentos: 'Quem já trabalhou comigo diz',
+    notaDepoimento: (nota) => `Nota ${nota} de 5`,
     contatoTitulo: 'Vamos conversar sobre o seu projeto.',
     contatoDescricao:
       'Peça um orçamento ou tire dúvidas pelo WhatsApp, por telefone ou pelo Instagram.',
@@ -76,6 +77,21 @@ export const DICIONARIO_PT: IDicionario = {
     outrosProjetos: 'Outros trabalhos',
     anterior: 'Trabalho anterior',
     proximo: 'Próximo trabalho',
+    posicao: (atual, total) => `Trabalho ${atual} de ${total}`,
+    maisPublicacoes: (quantidade) => `+${quantidade}`,
+    verTodasPublicacoes: (titulo, total) => `${titulo}: ver as ${total} publicações`,
+    ondeAssistir: 'Onde assistir',
+    ondeAssistirTexto: {
+      [OrigemPublicacaoEnum.INSTAGRAM]:
+        'Cada frame abre uma prévia aqui. O vídeo original fica no Instagram, a um toque de distância.',
+      [OrigemPublicacaoEnum.SITE]: 'Os vídeos tocam aqui mesmo, com som e controles.',
+      [OrigemPublicacaoEnum.MISTA]:
+        'Alguns vídeos tocam aqui mesmo; os demais abrem uma prévia com o link para o Instagram.',
+    },
+    origemFrame: {
+      [OrigemPublicacaoEnum.INSTAGRAM]: 'Instagram',
+      [OrigemPublicacaoEnum.SITE]: 'No site',
+    },
   },
   formatosPublicacao: {
     [FormatoPublicacaoEnum.REEL]: 'Reel',

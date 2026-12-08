@@ -5,18 +5,22 @@ import { buttonVariants } from '@/common/components/ui/button'
 import type { IPerfilModel } from '@/common/models/perfil.model'
 import { cn } from '@/common/utils/classes.util'
 
+import { FrameHero } from './frame-hero.component'
 import type { IDestaqueHeroItem, ILinkCliente } from './hero.type'
-import { MidiaHero } from './midia-hero.component'
 import { TituloHero } from './titulo-hero.component'
 
 interface IProps {
   nome: string
   especialidade: string
   hero: IPerfilModel['hero']
-  destaque: IDestaqueHeroItem
+  /** Publicações de hero.destaques, na ordem do perfil; o tríptico mostra até três. */
+  destaques: IDestaqueHeroItem[]
   clientes: ILinkCliente[]
-  orcamento: { href: string; ehExterno: boolean }
-  hrefTrabalhos: string
+  /** "Pedir orçamento" (WhatsApp ou âncora do contato) e "Ver trabalhos". */
+  acoes: {
+    orcamento: { href: string; ehExterno: boolean }
+    hrefTrabalhos: string
+  }
   textos: {
     pedirOrcamento: string
     trabalhoPara: string
@@ -29,45 +33,65 @@ interface IProps {
   }
 }
 
+/** Quantos frames cabem no tríptico. */
+const MAXIMO_FRAMES = 3
+
+/** Degraus do tríptico: cada frame desce um pouco mais, como uma tira de filme na diagonal. */
+const DEGRAUS = ['', 'mt-8 md:mt-16', 'mt-16 md:mt-32'] as const
+
 /**
- * Abertura do site: uma imagem forte de um trabalho real ao lado do texto direto (quem é o profissional,
- * o que faz e para quem), o pedido de orçamento e os clientes como prova.
+ * Abertura do site em duas camadas. Em cima, a cartela: quem é o profissional e o título em
+ * largura total. Embaixo, o tríptico com publicações reais de trabalhos ao lado do texto direto,
+ * do pedido de orçamento e dos clientes como créditos.
  */
 export function SecaoHero({
   nome,
   especialidade,
   hero,
-  destaque,
+  destaques,
   clientes,
-  orcamento,
-  hrefTrabalhos,
+  acoes,
   textos,
 }: Readonly<IProps>) {
+  const { orcamento, hrefTrabalhos } = acoes
+  const frames = destaques.slice(0, MAXIMO_FRAMES)
+
   return (
-    <section
-      aria-labelledby="hero-titulo"
-      className="moldura grid gap-10 pt-6 pb-20 md:grid-cols-12 md:items-center md:gap-6 md:pt-10 md:pb-28"
-    >
-      <div className="min-w-0 md:col-span-5">
-        <MidiaHero
-          destaque={destaque}
-          textos={{
-            verTrabalho: textos.verTrabalho,
-            trabalhoPara: textos.trabalhoPara,
-            pausar: textos.pausar,
-            reproduzir: textos.reproduzir,
-          }}
-        />
+    <section aria-labelledby="hero-titulo" className="moldura pt-8 pb-20 md:pt-12 md:pb-28">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-muted-foreground motion-safe:animate-surgir motion-safe:[animation-delay:200ms]">
+        <span>
+          <span className="text-foreground">{nome}</span> · {especialidade}
+        </span>
+        {hero.local ? <span className="text-sm">{hero.local}</span> : null}
+      </p>
+
+      {/* A fonte acompanha a largura total: a linha mais longa mede ~12,5× o tamanho da fonte. */}
+      <div className="@container mt-6 md:mt-8">
+        <TituloHero linhas={hero.linhasTitulo} className="text-[clamp(1.25rem,7.4cqw,6rem)]" />
       </div>
 
-      <div className="@container flex min-w-0 flex-col gap-8 md:col-span-7 md:pl-8 lg:pl-16">
-        <p className="text-muted-foreground motion-safe:animate-surgir motion-safe:[animation-delay:200ms]">
-          <span className="text-foreground">{nome}</span> · {especialidade}
-        </p>
-        {/* A fonte acompanha a largura da coluna: a linha mais longa mede ~12,9× o tamanho da fonte. */}
-        <TituloHero linhas={hero.linhasTitulo} className="text-[clamp(1.25rem,7.5cqw,3.5rem)]" />
+      <div className="mt-10 grid gap-12 border-border border-t pt-8 md:mt-12 md:grid-cols-12 md:gap-6 md:pt-10">
+        {/* O tríptico vem antes no HTML: no celular, as imagens aparecem logo depois do título. */}
+        <div className="grid grid-cols-3 items-start gap-3 md:col-span-7 md:col-start-6 md:row-start-1 md:gap-5 lg:pl-6">
+          {frames.map((destaque, indice) => (
+            <FrameHero
+              key={destaque.href}
+              destaque={destaque}
+              indice={indice}
+              ehPrioritario={indice === 0}
+              podeTocarVideo={indice === 0}
+              className={DEGRAUS[indice]}
+              textos={{
+                verTrabalho: textos.verTrabalho,
+                trabalhoPara: textos.trabalhoPara,
+                pausar: textos.pausar,
+                reproduzir: textos.reproduzir,
+              }}
+            />
+          ))}
+        </div>
 
-        <div className="flex flex-col gap-8 motion-safe:animate-surgir motion-safe:[animation-delay:700ms]">
+        <div className="flex min-w-0 flex-col gap-8 motion-safe:animate-surgir motion-safe:[animation-delay:700ms] md:col-span-5 md:row-start-1 md:pr-6">
           <p className="max-w-xl text-[1.125rem] text-texto-apoio md:text-xl">{hero.subtitulo}</p>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -80,7 +104,7 @@ export function SecaoHero({
               <ArrowUpRightIcon
                 aria-hidden="true"
                 strokeWidth={1.5}
-                className="transition-transform duration-300 ease-cinema group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform duration-300 ease-cinema motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
               />
               {orcamento.ehExterno ? <span className="sr-only">{textos.abreEmNovaAba}</span> : null}
             </a>
@@ -92,13 +116,13 @@ export function SecaoHero({
               <ArrowDownIcon
                 aria-hidden="true"
                 strokeWidth={1.5}
-                className="size-4 transition-transform group-hover:translate-y-0.5"
+                className="size-4 transition-transform motion-safe:group-hover:translate-y-0.5"
               />
             </a>
           </div>
 
           {clientes.length > 0 ? (
-            <div className="border-border border-t pt-6">
+            <div className="border-border border-t pt-6 md:mt-auto">
               <h2 className="text-muted-foreground text-sm">{textos.clientes}</h2>
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                 {clientes.map((cliente) => (

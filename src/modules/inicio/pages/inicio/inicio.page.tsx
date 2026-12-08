@@ -17,12 +17,14 @@ import { formatarMesAno } from '@/common/utils/data.util'
 import { Ancoras } from '@/common/utils/rotas.util'
 import { ProjetoPaginas } from '@/modules/projeto'
 
-import { montarDestaquesHero } from '../../utils/destaques-hero.util'
+import { montarDepoimentos } from '../../utils/depoimentos.util'
+import { type IDestaqueHero, montarDestaquesHero } from '../../utils/destaques-hero.util'
 import { gerarMetadadosInicio } from '../../utils/inicio-metadados.util'
 import type { IDestaqueHeroItem } from './components/hero/hero.type'
 import { SecaoHero } from './components/hero/secao-hero.component'
 import { SecaoClientes } from './components/secao-clientes.component'
 import { type ICanalContato, SecaoContato } from './components/secao-contato.component'
+import { SecaoDepoimentos } from './components/secao-depoimentos.component'
 import { SecaoProcesso } from './components/secao-processo.component'
 import { SecaoServicos } from './components/secao-servicos.component'
 import { SecaoSobre } from './components/secao-sobre.component'
@@ -38,16 +40,11 @@ export async function InicioPage({ idioma }: Readonly<IProps>) {
     projetoService.listar(idioma),
   ])
   const textos = obterDicionario(idioma)
-  const [principal] = montarDestaquesHero(perfil.hero.destaques, projetos)
-  if (!principal)
-    throw new Error('src/content/perfil.json → hero.destaques precisa de ao menos um item.')
-  const destaque: IDestaqueHeroItem = {
-    titulo: principal.titulo,
-    href: ProjetoPaginas.detalhe(idioma, principal.slug),
-    formato: textos.formatosPublicacao[principal.publicacao.formato],
-    data: principal.data ? formatarMesAno(principal.data, idioma) : undefined,
-    publicacao: principal.publicacao,
-  }
+  const destaques = montarDestaquesItens(
+    montarDestaquesHero(perfil.hero.destaques, projetos),
+    idioma,
+    textos,
+  )
   const { whatsapp } = perfil.contatos
 
   return (
@@ -56,44 +53,47 @@ export async function InicioPage({ idioma }: Readonly<IProps>) {
         nome={perfil.nome}
         especialidade={perfil.especialidade}
         hero={perfil.hero}
-        destaque={destaque}
+        destaques={destaques}
         clientes={projetos.map((projeto) => ({
           titulo: projeto.titulo,
           href: ProjetoPaginas.detalhe(idioma, projeto.slug),
         }))}
-        orcamento={
-          whatsapp
+        acoes={{
+          orcamento: whatsapp
             ? {
                 href: criarLinkWhatsapp(whatsapp, textos.contato.mensagemWhatsapp),
                 ehExterno: true,
               }
-            : { href: `#${Ancoras.CONTATO}`, ehExterno: false }
-        }
-        hrefTrabalhos={`#${Ancoras.TRABALHOS}`}
+            : { href: `#${Ancoras.CONTATO}`, ehExterno: false },
+          hrefTrabalhos: `#${Ancoras.TRABALHOS}`,
+        }}
         textos={{
           ...textos.hero,
           verTrabalhos: textos.inicio.verTrabalhos,
           abreEmNovaAba: textos.contato.abreEmNovaAba,
         }}
       />
+      <TrabalhosSelecionados idioma={idioma} projetos={projetos} textos={textos} />
       <SecaoSobre
         nome={perfil.nome}
         especialidade={perfil.especialidade}
         sobre={perfil.sobre}
         titulo={textos.inicio.sobre}
       />
-      <TrabalhosSelecionados idioma={idioma} projetos={projetos} textos={textos} />
       <SecaoServicos servicos={perfil.servicos} titulo={textos.inicio.servicos} />
+      <SecaoDepoimentos
+        titulo={textos.inicio.depoimentos}
+        depoimentos={montarDepoimentos(perfil.depoimentos, projetos, (slug) =>
+          ProjetoPaginas.detalhe(idioma, slug),
+        )}
+        textos={{ nota: textos.inicio.notaDepoimento }}
+      />
       <SecaoProcesso
         etapas={perfil.processo}
         titulo={textos.inicio.processo}
         descricao={textos.inicio.processoDescricao}
       />
-      <SecaoClientes
-        titulo={textos.inicio.clientes}
-        clientes={perfil.clientes}
-        depoimentos={perfil.depoimentos}
-      />
+      <SecaoClientes titulo={textos.inicio.clientes} clientes={perfil.clientes} />
       <SecaoContato
         titulo={textos.inicio.contatoTitulo}
         descricao={textos.inicio.contatoDescricao}
@@ -117,6 +117,24 @@ export async function gerarMetadadosInicioPage({ idioma }: IProps): Promise<Meta
     descricao: obterDicionario(idioma).metadados.descricao,
     imagem: primeiroDestaque?.publicacao.thumbnail,
   })
+}
+
+/** Destaques do hero com link, formato e data já no idioma da página. O perfil exige ao menos um. */
+function montarDestaquesItens(
+  destaques: IDestaqueHero[],
+  idioma: TIdioma,
+  textos: IDicionario,
+): IDestaqueHeroItem[] {
+  if (destaques.length === 0) {
+    throw new Error('src/content/perfil.json → hero.destaques precisa de ao menos um item.')
+  }
+  return destaques.map((destaque) => ({
+    titulo: destaque.titulo,
+    href: ProjetoPaginas.detalhe(idioma, destaque.slug),
+    formato: textos.formatosPublicacao[destaque.publicacao.formato],
+    data: destaque.data ? formatarMesAno(destaque.data, idioma) : undefined,
+    publicacao: destaque.publicacao,
+  }))
 }
 
 /** Canais na ordem de preferência; só aparecem os que estiverem cadastrados. */

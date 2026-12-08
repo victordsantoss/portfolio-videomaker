@@ -1,4 +1,4 @@
-import { FormatoPublicacaoEnum } from '../../enums/projeto.enum'
+import { FormatoPublicacaoEnum, OrigemPublicacaoEnum } from '../../enums/projeto.enum'
 import type { IDicionario } from '../dicionario.type'
 
 export const DICIONARIO_EN: IDicionario = {
@@ -27,7 +27,6 @@ export const DICIONARIO_EN: IDicionario = {
     verTrabalhos: 'See the work',
     faleComigo: 'Get in touch',
     trabalhos: 'Work',
-    trabalhosDescricao: 'Posts produced for clients and brands, grouped by project.',
     verMaisTrabalhos: (quantidade) => `See more work (${quantidade})`,
     verMenosTrabalhos: 'See less',
     verProjeto: 'View work',
@@ -37,6 +36,8 @@ export const DICIONARIO_EN: IDicionario = {
     processoDescricao:
       'From the first message to delivery, every stage has a clear deadline and owner.',
     clientes: 'Clients',
+    depoimentos: 'What clients say',
+    notaDepoimento: (nota) => `Rated ${nota} out of 5`,
     contatoTitulo: "Let's talk about your project.",
     contatoDescricao: 'Ask for a quote or any questions on WhatsApp, by phone or on Instagram.',
   },
@@ -74,6 +75,21 @@ export const DICIONARIO_EN: IDicionario = {
     outrosProjetos: 'More work',
     anterior: 'Previous work',
     proximo: 'Next work',
+    posicao: (atual, total) => `Work ${atual} of ${total}`,
+    maisPublicacoes: (quantidade) => `+${quantidade}`,
+    verTodasPublicacoes: (titulo, total) => `${titulo}: see all ${total} posts`,
+    ondeAssistir: 'Where to watch',
+    ondeAssistirTexto: {
+      [OrigemPublicacaoEnum.INSTAGRAM]:
+        'Each frame opens a preview here. The original video lives on Instagram, one tap away.',
+      [OrigemPublicacaoEnum.SITE]: 'The videos play right here, with sound and controls.',
+      [OrigemPublicacaoEnum.MISTA]:
+        'Some videos play right here; the others open a preview linking to Instagram.',
+    },
+    origemFrame: {
+      [OrigemPublicacaoEnum.INSTAGRAM]: 'Instagram',
+      [OrigemPublicacaoEnum.SITE]: 'On site',
+    },
   },
   formatosPublicacao: {
     [FormatoPublicacaoEnum.REEL]: 'Reel',

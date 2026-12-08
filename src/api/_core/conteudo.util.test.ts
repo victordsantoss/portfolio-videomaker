@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
 import {
+  filtrarExemplos,
   imagemConteudoSchema,
   localizar,
   localizarTexto,
@@ -54,5 +55,20 @@ describe('validarConteudo', () => {
 
   it('lança um erro com a origem quando são inválidos', () => {
     expect(() => validarConteudo(schema, { ano: 'x' }, 'teste.json')).toThrow(/teste\.json/)
+  })
+})
+
+describe('filtrarExemplos', () => {
+  const itens = [
+    { nome: 'Real', ehExemplo: false },
+    { nome: 'Exemplo', ehExemplo: true },
+  ]
+
+  it('tira os exemplos fora do desenvolvimento', () => {
+    expect(filtrarExemplos(itens, false).map((item) => item.nome)).toEqual(['Real'])
+  })
+
+  it('mantém os exemplos no desenvolvimento', () => {
+    expect(filtrarExemplos(itens, true)).toHaveLength(2)
   })
 })

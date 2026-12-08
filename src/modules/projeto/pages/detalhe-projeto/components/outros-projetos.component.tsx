@@ -28,7 +28,7 @@ export function OutrosProjetos({ idioma, projetos, textos }: Readonly<IProps>) {
               href={ProjetoPaginas.detalhe(idioma, projeto.slug)}
               meta={resumirFormatos(projeto.publicacoes, textos.projeto.contarFormato)}
               textoSemImagem={textos.projeto.semImagem}
-              classeQuadro="aspect-[4/5]"
+              classeQuadro="aspect-[3/4]"
               sizes="(min-width: 48rem) 30vw, 100vw"
               tamanho="compacto"
             />

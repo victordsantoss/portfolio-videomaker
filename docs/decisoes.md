@@ -78,21 +78,59 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
 - A mídia é vertical (9:16), então a home trocou a composição de 6 posições em formatos de cinema por uma linha por
   cliente com os frames lado a lado (`LinhaTrabalho`). Cada frame é um link próprio para o post, com animação só dele.
 
-## Hero: imagem + texto direto
+## Hero: cartela + tríptico (redesign de dezembro de 2026)
 
-- Duas colunas: à esquerda, uma imagem grande de um trabalho real (o 1º item de `perfil.json → hero.destaques`; a ordem
-  é Isadora, Bayma, Ritmo de Rua e só o 1º aparece) com legenda e link para o trabalho; à direita, a frase direta (`hero.linhasTitulo`, tirada do texto
-  do Sobre), a linha de apoio (`hero.subtitulo`), o botão "Pedir orçamento" (abre o WhatsApp) e os clientes como links.
-  Acima da frase, "nome · especialidade", para o visitante saber de cara quem é o profissional; a legenda da imagem
-  diz "Trabalho para <cliente>", para não parecer que o site é do cliente. No celular a imagem vem primeiro.
-- O ideal, quando houver material: um showreel de 30–60 s no quadro do hero ou uma foto de bastidor do Matheus.
-- O título acompanha a largura da coluna (`cqw`): a linha mais longa mede ~12,9× o tamanho da fonte, então a fonte é
-  `clamp(1.25rem, 7.5cqw, 3.5rem)` e nenhuma linha quebra de 320 px para cima. Se o texto mudar, refaça essa conta.
-- **Vídeo:** quando a publicação em destaque ganhar `video` (MP4 em `public/destaques/`), ele toca no mesmo quadro,
-  mudo e em loop, com botão de pausa; com movimento reduzido não toca sozinho (`video-hero.component.tsx`).
-- Títulos dos clientes com o nome completo informado (ex.: "Dr. Felipe Bayma", "Janaína Moura Bayma"); os slugs
+- **Por que mudou:** o hero anterior (imagem 3:4 cortada à esquerda e texto à direita) limitava o título a 3,5rem e
+  mostrava só 1 dos 3 `hero.destaques`. Toda a mídia disponível é vertical (9:16), e os 3 MP4 locais (IJMELC) são
+  720×1280, com áudio e 8 a 42 MB. Por isso **nenhum vídeo entra no hero** e não há banner horizontal.
+- **Cartela:** "nome · especialidade" e, abaixo, o título (`hero.linhasTitulo`) em largura total. A fonte acompanha
+  a largura (`cqw`): a linha mais longa mede ~12,5× o tamanho da fonte, então a fonte é `clamp(1.25rem, 7.4cqw, 6rem)`
+  e nenhuma linha quebra de 320 px para cima. Se o texto mudar, refaça essa conta. Uma linha fina fecha a cartela.
+- **Tríptico:** os 3 itens de `perfil.json → hero.destaques` (Isadora, Bayma, Ritmo de Rua) em frames 9:16 sem
+  corte, escalonados como uma tira de filme. Cada um tem a legenda "Trabalho para <cliente>" e leva ao trabalho. Os
+  frames ficam num `div` de `figure`s, não numa lista: a lista do hero é a dos clientes. Só o 1º frame é
+  pré-carregado (LCP). No celular o tríptico vem logo depois do título, antes do texto.
+- Ao lado ficam a linha de apoio (`hero.subtitulo`), "Pedir orçamento" (WhatsApp), "Ver trabalhos" e os clientes como
+  links, em tipografia de créditos.
+- **Vídeo:** se o 1º destaque ganhar `video`, só ele toca, mudo, em loop e com pausa (`video-hero.component.tsx`). Os
+  outros frames mostram sempre a imagem, para nunca haver dois vídeos tocando juntos. O ideal, quando houver material,
+  continua sendo um showreel de 30 a 60 s ou uma foto de bastidor.
+- Títulos dos clientes com o nome completo informado (ex.: "Dr. Felipe Bayma", "Janaína Moura Bayma"). Os slugs
   antigos (`bayma-advocacia`, `janyana-bayma`) ficaram para não quebrar links já publicados.
-- Substituiu o visor "monitor + timeline" e a cartela de frames, que foram removidos.
+- Referências usadas para os princípios, sem copiar layout: thibaud.film (ofício em uma linha, índice de trabalhos),
+  eringwesley.com (contador "01 / 06", números tabulares), bisous-production.com (grade rígida, paleta restrita) e
+  jasonbergh.com (tira de filme, "hero the work").
+
+## Ordem da home e apresentação dos trabalhos
+
+- A ordem passou a ser Hero → Trabalhos → Sobre → Serviços → Depoimentos → Como funciona → Contato, e o menu segue
+  essa ordem. O trabalho é o protagonista, e o "Ver trabalhos" do hero já apontava para lá.
+- Uma linha com mais de 4 publicações mostra 3 frames e um bloco "+N" que leva ao trabalho. A seção não tem texto
+  auxiliar ao lado do título (removido a pedido do Victor): a origem no Instagram aparece no modal ("Abrir no
+  Instagram") e em "Onde assistir", no detalhe.
+
+## Detalhe do trabalho: ficha fixa + frames
+
+- No cabeçalho ficam "Todos os trabalhos", o contador da posição na série ("02 / 11"; para leitores de tela,
+  "Trabalho 2 de 11"), o título e a descrição.
+- Abaixo, a coluna da esquerda acompanha o scroll (`md:sticky`) com o resumo, a ficha em coluna e "Onde assistir". O
+  texto de "Onde assistir" vem de `classificarOrigem` (`onde-assistir.util.ts`): Instagram, no site (MP4 local) ou
+  misto. No caso misto, cada frame também mostra a sua origem.
+- Os frames usam 2 colunas com 2 ou 4 publicações e 3 colunas nos outros casos, com a coluna do meio (ou a par)
+  deslocada por `translate`, para não sobrar frame órfão. Nenhum projeto tem capa ou vídeo horizontal, por isso não
+  há player vazio: o `ReprodutorVideo` só aparece com `video` e `capa`.
+
+## Depoimentos ("Quem já trabalhou comigo diz")
+
+- A seção fica abaixo de Serviços (`secao-depoimentos.component.tsx`) e mostra as estrelas (1 a 5), a fala e, embaixo,
+  a foto (ou as iniciais), o nome, a função e o projeto (com link quando houver `slugProjeto`).
+- **Ainda não há depoimentos reais.** O Victor pediu mocks para desenhar a seção. Eles estão em `perfil.json` com
+  `ehExemplo: true`, usam nomes e projetos **fictícios** (nenhum cliente real) e fotos de rostos **gerados por IA**
+  (thispersondoesnotexist.com, pessoas que não existem), em `public/depoimentos/exemplo-*.jpg` (192×192). `filtrarExemplos` (`api/_core/conteudo.util.ts`),
+  com `envServidor.EXIBIR_EXEMPLOS` (só `NODE_ENV=development`), garante que eles **aparecem só em `pnpm dev`**. No
+  build de produção a seção some, e um teste e2e confere isso. Um depoimento inventado no ar seria uma avaliação falsa.
+- Para publicar: troque os mocks pelos depoimentos reais, sem `ehExemplo`, com a foto em `public/depoimentos/` (a
+  pasta já está em `PASTAS_PUBLICAS`), e apague as fotos `exemplo-*`.
 
 ## Conteúdo provisório
 
@@ -100,11 +138,11 @@ Complementa a [arquitetura](./arquitetura.md). Cada item diz o que foi decidido,
   voltou a pedido do Victor, com o texto do modelo original. **Confirmar com o Matheus** os compromissos que ela cita
   (por exemplo, "duas rodadas de ajustes" e "equipe enxuta"). Com a lista vazia, a seção some.
 
-- **Resumos dos trabalhos escritos a partir das imagens:** o Matheus não mandou descrições, então o `resumo` de cada
-  trabalho em `src/content/projetos.json` descreve só o que aparece nas thumbnails e nos frames dos vídeos (tipo de
-  peça, evento, cenário), sem resultados, números ou contexto suposto. O Instagram não mostra mais a legenda no embed
-  público, por isso ela não pôde ser usada. A exceção é a Dra. Isadora, cujo resumo veio dela (áreas e vínculos).
-  **Confirmar os textos com o Matheus.**
+- **Sem resumos nos trabalhos (removidos em dezembro de 2026, a pedido do Victor):** os `resumo` de
+  `projetos.json` tinham sido escritos a partir das imagens, sem aval do Matheus, e saíram todos. O campo continua
+  opcional no schema: sem ele, a linha da home e a coluna do detalhe não mostram o parágrafo, e a descrição de SEO
+  usa quem é o cliente e quantas publicações há. O texto antigo está no histórico do git (inclusive o da Dra.
+  Isadora, o único que veio dela). Quando o Matheus mandar os textos, basta preencher `resumo` com `{ "pt", "en" }`.
 - **Datas são fictícias** nos 7 primeiros trabalhos (`data` em `projetos.json`), pedidas pelo Victor só para compor o
   layout; os 4 trabalhos novos não têm data. Substituir pelas datas reais.
 
@@ -113,6 +151,7 @@ em `material-bruto/matheus.png`. O nome, o Sobre, os serviços, os trabalhos e o
 
 - E-mail profissional (o campo `contatos.email` é opcional e o canal some sem ele).
 - Frame ou vídeo horizontal para o hero, logo.
+- Depoimentos reais (texto, nome, projeto, nota e foto, com autorização) para substituir os exemplos.
 - Ano, resumo e créditos de cada trabalho, se ele quiser exibir.
 - Ao adicionar mídia de outro domínio, inclua a origem em `ORIGENS_IMAGEM` / `ORIGENS_VIDEO` no `next.config.ts`
   (CSP e `images.remotePatterns`).

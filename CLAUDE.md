@@ -92,8 +92,13 @@ módulo, importe só pelo `index.ts` dele.
 - Trabalhos na home: os com `ehDestaque: true` aparecem de cara; o resto fica atrás de "Ver mais trabalhos".
 - Composição dos trabalhos: uma linha por cliente com até 4 frames verticais (`linha-trabalho.component.tsx`), cada
   frame um link com animação própria.
-- Hero: imagem grande de um trabalho + frase direta, "Pedir orçamento" e clientes (`modules/inicio/pages/inicio/components/hero/`).
-  O vídeo, quando houver, entra no mesmo quadro (mudo, loop, com pausa). Ver `docs/decisoes.md`.
+- Hero: cartela (título em largura total) + tríptico com os 3 `hero.destaques` em 9:16, frase de apoio, "Pedir
+  orçamento" e clientes (`modules/inicio/pages/inicio/components/hero/`). Sem vídeo de fundo: a mídia é vertical. Só o
+  1º frame pode tocar vídeo. Ver `docs/decisoes.md`.
+- Ordem da home: Hero → Trabalhos → Sobre → Serviços → Depoimentos → Como funciona → Contato.
+- Detalhe: coluna fixa (resumo, ficha, "Onde assistir") + frames em grade escalonada de 2 ou 3 colunas.
+- Depoimentos: os de `perfil.json` com `ehExemplo: true` são fictícios e só aparecem em `pnpm dev`. Nunca publique
+  depoimento inventado nem atribua exemplo a cliente real.
 
 ## Estado atual e próximos passos
 
@@ -101,10 +106,10 @@ Pronto: home, detalhe de cada cliente (11), prévia de vídeos em modal, foto do
 404, testes, com o conteúdo do Matheus.
 Detalhes e motivos em `docs/decisoes.md` (seção "Trabalhos = clientes com publicações do Instagram").
 
-**Provisório:** os `resumo` de `projetos.json` foram escritos a partir das imagens (exceto Isadora) e precisam do
-aval do Matheus; as `data` dos 7 primeiros trabalhos são fictícias (os 4 novos não têm data).
-Ainda faltam do Matheus: confirmação dos resumos, datas reais, e-mail profissional, MP4 do destaque do hero, logo,
-ano/resumo/créditos dos trabalhos. Seção de clientes/depoimentos fica oculta até haver conteúdo real. "Como funciona" está
+**Provisório:** os trabalhos estão sem `resumo` até o Matheus mandar os textos (os antigos, escritos a partir das
+imagens, saíram); as `data` dos 7 primeiros trabalhos são fictícias (os 4 novos não têm data).
+Ainda faltam do Matheus: resumos dos trabalhos, datas reais, e-mail profissional, MP4 do destaque do hero, logo,
+ano/créditos dos trabalhos. Seção de clientes fica oculta até haver conteúdo real; a de depoimentos só mostra exemplos em dev. "Como funciona" está
 visível com o texto do modelo original: confirmar as etapas com o Matheus. Nunca invente clientes, depoimentos, métricas ou detalhes dos trabalhos.
 
 Pendências possíveis (confirme antes):

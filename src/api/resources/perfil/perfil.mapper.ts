@@ -1,7 +1,7 @@
 import type { TIdioma } from '@/common/i18n/idioma.constant'
 import type { IItemTextoModel, IPerfilModel } from '@/common/models/perfil.model'
 
-import { localizar, type TImagemConteudo } from '../../_core/conteudo.util'
+import { localizar, localizarTexto, type TImagemConteudo } from '../../_core/conteudo.util'
 import type { TPerfilConteudoDto } from './perfil.dto'
 
 export const PerfilMapper = {
@@ -41,8 +41,12 @@ export const PerfilMapper = {
       depoimentos: dto.depoimentos.map((depoimento) => ({
         texto: localizar(depoimento.texto, idioma),
         autor: depoimento.autor,
-        funcao: localizar(depoimento.funcao, idioma),
-        projeto: depoimento.projeto,
+        funcao: depoimento.funcao ? localizar(depoimento.funcao, idioma) : undefined,
+        projeto: depoimento.projeto ? localizarTexto(depoimento.projeto, idioma) : undefined,
+        slugProjeto: depoimento.slugProjeto,
+        foto: depoimento.foto ? imagem(depoimento.foto) : undefined,
+        nota: depoimento.nota,
+        ehExemplo: depoimento.ehExemplo,
       })),
       contatos: dto.contatos,
     }

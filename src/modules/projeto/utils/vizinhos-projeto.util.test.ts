@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { encontrarVizinhos, selecionarOutrosProjetos } from './vizinhos-projeto.util'
+import {
+  encontrarVizinhos,
+  posicaoNaSerie,
+  selecionarOutrosProjetos,
+} from './vizinhos-projeto.util'
 
 const PROJETOS = [{ slug: 'a' }, { slug: 'b' }, { slug: 'c' }, { slug: 'd' }]
 
@@ -32,5 +36,15 @@ describe('selecionarOutrosProjetos', () => {
   it('respeita a quantidade pedida', () => {
     const atual = PROJETOS[3] as (typeof PROJETOS)[0]
     expect(selecionarOutrosProjetos(PROJETOS, atual, 2)).toHaveLength(2)
+  })
+})
+
+describe('posicaoNaSerie', () => {
+  it('conta a partir de 1, com o total da lista', () => {
+    expect(posicaoNaSerie(PROJETOS, 'b')).toEqual({ atual: 2, total: 4 })
+  })
+
+  it('devolve undefined para slug desconhecido', () => {
+    expect(posicaoNaSerie(PROJETOS, 'x')).toBeUndefined()
   })
 })

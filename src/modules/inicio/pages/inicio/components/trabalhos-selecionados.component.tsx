@@ -40,6 +40,8 @@ export function TrabalhosSelecionados({ idioma, projetos, textos }: Readonly<IPr
         data={projeto.data ? formatarMesAno(projeto.data, idioma) : undefined}
         textos={{
           verTrabalho: textos.inicio.verProjeto,
+          maisPublicacoes: textos.projeto.maisPublicacoes,
+          verTodasPublicacoes: textos.projeto.verTodasPublicacoes,
           formatos: textos.formatosPublicacao,
           frame: montarTextosFrame(textos),
         }}
@@ -48,11 +50,7 @@ export function TrabalhosSelecionados({ idioma, projetos, textos }: Readonly<IPr
   )
 
   return (
-    <Secao
-      id={Ancoras.TRABALHOS}
-      titulo={textos.inicio.trabalhos}
-      complemento={textos.inicio.trabalhosDescricao}
-    >
+    <Secao id={Ancoras.TRABALHOS} titulo={textos.inicio.trabalhos}>
       {/* Sem o botão, a lista fecha com a própria borda; com ele, quem fecha é a barra do botão. */}
       <ul className={cn(demais.length === 0 && 'border-border border-b')}>
         {visiveis.map((projeto, indice) => linha(projeto, indice + 1))}

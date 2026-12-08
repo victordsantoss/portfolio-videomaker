@@ -20,6 +20,15 @@ export function encontrarVizinhos<TProjeto extends IProjetoComparavel>(
   return anterior && proximo ? { anterior, proximo } : undefined
 }
 
+/** Posição do trabalho na ordem do portfólio, contada a partir de 1; undefined se o slug não existir. */
+export function posicaoNaSerie(
+  projetos: IProjetoComparavel[],
+  slug: string,
+): { atual: number; total: number } | undefined {
+  const indice = projetos.findIndex((projeto) => projeto.slug === slug)
+  return indice === -1 ? undefined : { atual: indice + 1, total: projetos.length }
+}
+
 /** Outros trabalhos para sugerir no fim da página: os seguintes na ordem do portfólio. */
 export function selecionarOutrosProjetos<TProjeto extends IProjetoComparavel>(
   projetos: TProjeto[],

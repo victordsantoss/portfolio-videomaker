@@ -21,7 +21,7 @@ export function SecaoSobre({ nome, especialidade, sobre, titulo }: Readonly<IPro
     <section
       id={Ancoras.SOBRE}
       aria-labelledby="sobre-titulo"
-      className="moldura grid gap-12 pt-4 pb-12 md:grid-cols-12 md:gap-6 md:pt-8 md:pb-18"
+      className="moldura grid gap-12 py-12 md:grid-cols-12 md:gap-6 md:py-18"
     >
       {sobre.foto ? (
         <Quadro

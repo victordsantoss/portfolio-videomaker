@@ -1,6 +1,10 @@
 import { z } from 'zod'
 
-import { imagemConteudoSchema, textoLocalizadoSchema } from '../../_core/conteudo.util'
+import {
+  imagemConteudoSchema,
+  textoFixoOuLocalizadoSchema,
+  textoLocalizadoSchema,
+} from '../../_core/conteudo.util'
 
 const itemTextoSchema = z.object({
   titulo: textoLocalizadoSchema,
@@ -46,9 +50,22 @@ export const perfilConteudoSchema = z.object({
     .array(
       z.object({
         texto: textoLocalizadoSchema,
+        /** Nome de quem deu o depoimento. */
         autor: z.string().trim().min(1),
-        funcao: textoLocalizadoSchema,
-        projeto: z.string().trim().min(1).optional(),
+        funcao: textoLocalizadoSchema.optional(),
+        /** Projeto feito para essa pessoa, como deve aparecer (ex.: "Cobertura do congresso"). */
+        projeto: textoFixoOuLocalizadoSchema.optional(),
+        /** Slug do trabalho em src/content/projetos.json, para o nome do projeto virar link. */
+        slugProjeto: z.string().trim().min(1).optional(),
+        /** Foto de quem deu o depoimento; sem ela, aparecem as iniciais. */
+        foto: imagemConteudoSchema.optional(),
+        /** Estrelas, de 1 a 5. */
+        nota: z.number().int().min(1).max(5),
+        /**
+         * Depoimento de exemplo, só para desenhar a seção: aparece em `pnpm dev` e nunca no build
+         * de produção. Nunca marque um depoimento real com isto, nem use clientes reais em exemplos.
+         */
+        ehExemplo: z.boolean().default(false),
       }),
     )
     .default([]),

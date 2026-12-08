@@ -32,7 +32,7 @@ const POLITICA_CONTEUDO = [
 ].join('; ')
 
 /** Pastas de public/ servidas como arquivos estáticos (mídia local dos trabalhos). */
-const PASTAS_PUBLICAS = ['trabalhos', 'destaques', 'sobre']
+const PASTAS_PUBLICAS = ['trabalhos', 'destaques', 'sobre', 'depoimentos']
 
 /** Caminhos que não levam prefixo de idioma: idiomas, public/, assets do Next e arquivos de SEO. */
 const CAMINHOS_SEM_IDIOMA = [

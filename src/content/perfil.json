@@ -6,8 +6,8 @@
   },
   "hero": {
     "linhasTitulo": {
-      "pt": ["Vídeos profissionais", "para empresas, marcas", "e profissionais."],
-      "en": ["Professional video", "for companies, brands", "and professionals."]
+      "pt": ["Produção audiovisual", "para marcas, empresas", "e pessoas."],
+      "en": ["Audiovisual production", "for brands, companies", "and people."]
     },
     "subtitulo": {
       "pt": "Do planejamento à edição: eventos, palestras, vídeos institucionais e conteúdo para redes sociais.",
@@ -192,7 +192,80 @@
     }
   ],
   "clientes": [],
-  "depoimentos": [],
+  "depoimentos": [
+    {
+      "ehExemplo": true,
+      "autor": "Mariana Albuquerque",
+      "foto": {
+        "url": "/depoimentos/exemplo-mariana.jpg",
+        "alt": {
+          "pt": "Rosto de pessoa gerado por IA, usado como exemplo",
+          "en": "AI-generated face used as an example"
+        }
+      },
+      "funcao": {
+        "pt": "Organizadora de eventos",
+        "en": "Event organizer"
+      },
+      "projeto": {
+        "pt": "Cobertura de congresso",
+        "en": "Conference coverage"
+      },
+      "nota": 5,
+      "texto": {
+        "pt": "Ele chegou antes de todo mundo, entendeu o roteiro do evento e entregou os cortes das palestras no dia seguinte. Pareceu fácil, e não era.",
+        "en": "He arrived before everyone else, understood the event schedule and delivered the talk edits the next day. It looked easy, and it wasn't."
+      }
+    },
+    {
+      "ehExemplo": true,
+      "autor": "Rafael Torres",
+      "foto": {
+        "url": "/depoimentos/exemplo-rafael.jpg",
+        "alt": {
+          "pt": "Rosto de pessoa gerado por IA, usado como exemplo",
+          "en": "AI-generated face used as an example"
+        }
+      },
+      "funcao": {
+        "pt": "Sócio de escritório",
+        "en": "Law firm partner"
+      },
+      "projeto": {
+        "pt": "Vídeos institucionais",
+        "en": "Corporate videos"
+      },
+      "nota": 5,
+      "texto": {
+        "pt": "Eu não gosto de câmera, e mesmo assim os vídeos saíram naturais. A direção foi tranquila e o resultado fala exatamente como a gente fala.",
+        "en": "I don't like being on camera, and the videos still came out natural. The direction was calm and the result sounds exactly like us."
+      }
+    },
+    {
+      "ehExemplo": true,
+      "autor": "Camila Ribeiro",
+      "foto": {
+        "url": "/depoimentos/exemplo-camila.jpg",
+        "alt": {
+          "pt": "Rosto de pessoa gerado por IA, usado como exemplo",
+          "en": "AI-generated face used as an example"
+        }
+      },
+      "funcao": {
+        "pt": "Fundadora de marca",
+        "en": "Brand founder"
+      },
+      "projeto": {
+        "pt": "Reels de lançamento",
+        "en": "Launch reels"
+      },
+      "nota": 5,
+      "texto": {
+        "pt": "Planejamento claro, gravação rápida e reels que funcionaram no primeiro mês. Já estamos combinando a próxima campanha.",
+        "en": "Clear planning, a quick shoot and reels that worked in the first month. We're already planning the next campaign."
+      }
+    }
+  ],
   "contatos": {
     "whatsapp": "5561993774395",
     "instagram": "matheuss.lucas"

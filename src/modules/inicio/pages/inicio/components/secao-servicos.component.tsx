@@ -1,5 +1,6 @@
 import { Secao } from '@/common/components/pagina/secao.component'
 import type { IItemTextoModel } from '@/common/models/perfil.model'
+import { formatarNumeroRolo } from '@/common/utils/numero.util'
 import { Ancoras } from '@/common/utils/rotas.util'
 
 interface IProps {
@@ -26,7 +27,7 @@ export function SecaoServicos({ servicos, titulo }: Readonly<IProps>) {
               aria-hidden="true"
               className="numeros-tabulares pt-1 text-muted-foreground text-sm transition-colors group-hover:text-destaque md:col-span-1 md:pt-0"
             >
-              {String(indice + 1).padStart(2, '0')}
+              {formatarNumeroRolo(indice + 1)}
             </span>
             <h3 className="titulo-secao text-xl transition-colors group-hover:text-destaque md:col-span-5 md:text-[1.625rem]">
               {servico.titulo}
